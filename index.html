@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A student research storymap exploring land-cover change in the Hebron study area.">
+  <title>Hebron | A changing landscape</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css">
+  <style>
+:root{color-scheme:light;--ink:#1d302d;--paper:#f5f2e9;--accent:#ac552f;--muted:#66736a}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif}.topbar{height:68px;position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:var(--paper);border-bottom:1px solid #d5dacd}.brand{font-weight:800;letter-spacing:.13em;text-decoration:none;color:var(--ink)}.brand span{font-size:12px;letter-spacing:.02em;font-weight:400}.badge{font-size:10px;letter-spacing:.12em;border:1px solid #b9c3b4;padding:7px 10px}.map-panel{position:fixed;top:68px;left:0;bottom:0;width:62%;background:#c9d4c3}#map{height:100%;width:100%}.map-tools{position:absolute;top:20px;left:20px;display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;cursor:pointer}.map-tools button{border:1px solid #bcc6b9;border-radius:4px;padding:9px 12px;background:var(--paper);color:var(--ink);font-size:12px}.map-tools button[aria-pressed=true]{background:var(--ink);color:white}.map-caption{position:absolute;bottom:34px;left:18px;max-width:330px;background:#f5f2e9ee;padding:10px 12px;border-radius:4px;font-size:11px;line-height:1.5;pointer-events:none}#status{position:absolute;top:76px;left:20px;right:60px;background:var(--paper);font-size:12px;padding:10px;border-radius:4px}#status:empty{display:none}.story-panel{margin-left:62%;padding:96px 34px 30px}#chapter-nav{display:flex;gap:8px;position:sticky;top:78px;background:var(--paper);padding:10px 0;z-index:2}#chapter-nav a{color:var(--muted);font-size:12px;padding:6px 9px;text-decoration:none;border:1px solid #c9cfc1;border-radius:30px}#chapter-nav a[aria-current=true]{background:var(--ink);color:white}.chapter{min-height:82vh;padding:54px 0 80px;border-bottom:1px solid #cdd3c5}.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;font-weight:700}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.04em}h1{font-size:clamp(38px,4.2vw,70px)}h2{font-size:clamp(30px,3vw,48px)}.chapter p{font-size:16px;line-height:1.8}.placeholder{border-left:3px solid var(--accent);padding:14px 18px;background:#eae7dc;font-size:13px!important}.chapter figure{margin:24px 0}.chapter img{width:100%;border-radius:4px}.chapter figcaption,.source{font-size:12px!important;color:var(--muted)}footer{font-size:11px;line-height:1.8;padding:26px 0}.marker{width:34px;height:34px;border-radius:50%;border:2px solid white;color:white;background:var(--ink);box-shadow:0 3px 14px #0005;font-weight:bold}.marker.active{background:var(--accent);outline:4px solid #ac552f44}.skip{position:fixed;top:-60px;z-index:10;background:white;padding:12px}.skip:focus{top:0}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:760px){.topbar{height:56px;padding:0 14px}.brand span{display:none}.badge{font-size:9px}.map-panel{top:56px;width:100%;height:43vh;bottom:auto;z-index:3}.story-panel{margin:calc(43vh + 56px) 0 0;padding:16px 24px}.chapter{min-height:65vh;padding:30px 0 60px}#chapter-nav{top:calc(43vh + 56px);padding:10px 0}html{scroll-padding-top:calc(43vh + 125px)}.map-tools{top:10px;left:10px}.map-tools button{padding:7px;font-size:11px}.map-caption{font-size:9px;bottom:20px;padding:5px;max-width:230px}h1{font-size:44px}#status{top:52px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+table{width:100%;border-collapse:collapse;margin:24px 0;font-size:14px}caption{text-align:left;font-weight:700;margin-bottom:12px}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #cdd3c5}td{text-align:right;font-variant-numeric:tabular-nums}.chapter a{color:var(--accent);text-underline-offset:3px}#chapter-nav{flex-wrap:wrap}
+
+</style>
+  <script defer src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
+  
+</head>
+<body>
+  <a class="skip" href="#chapters">Skip to the story</a>
+  <header class="topbar"><a href="#overview" class="brand">HEBRON <span>/ landscape stories</span></a><span class="badge">RESEARCH PROTOTYPE</span></header>
+  <main>
+    <div class="map-panel" aria-label="Interactive map of the Hebron area">
+      <div id="map"></div>
+      <div class="map-tools"><button id="terrain" aria-pressed="true">3D terrain</button><button id="explore" aria-pressed="false">Explore map</button><button id="reset">Overview</button></div>
+      <p class="map-caption">Map and terrain provide present-day context. Historical evidence appears in the dated analysis figures.</p>
+      <p id="status" role="status">Loading the map…</p>
+    </div>
+    <aside class="story-panel" aria-label="Research story">
+      <nav id="chapter-nav" aria-label="Story chapters"></nav>
+      <div id="chapters"></div>
+      <footer>GeoHumanitarian Action · University of Salzburg<br>Optical group: Ashley Zhang, Rocío López, Axcel Ishimwe and Tommi Haberstock.<br><a href="https://github.com/tommihab/Hebron-Analysis-Earth-Observation">Analysis repository</a> · <a href="https://github.com/tommihab/Hebron-StoryMap">Story code</a><br>Basemap and terrain are context, not evidence of change.</footer>
+    </aside>
+  </main>
+  <noscript><p>This interactive map needs JavaScript. Enable it to view the story.</p></noscript>
+<script id="story-data" type="application/json">[
+  {
+    "id": "overview",
+    "title": "A changing landscape",
+    "label": "Hebron Governorate / Earth observation",
+    "center": [
+      35.1,
+      31.48
+    ],
+    "zoom": 9.8,
+    "pitch": 45,
+    "bearing": -18,
+    "layers": [],
+    "paragraphs": [
+      "What can satellite and aerial imagery tell us about a changing landscape? This story moves from the Hebron region to individual places where analysis has been carried out.",
+      "We begin in Khirbet al-Fakheit, where high-resolution aerial imagery allows a closer look at potential building changes. Further chapters will bring together observations from the optical, radar, context and existing-products groups.",
+      "Scroll to follow the story. Select Explore map to navigate freely, or choose a chapter number to return to the evidence."
+    ],
+    "note": "First edition: the Khirbet al-Fakheit optical case study. Other group contributions will be added as their results are integrated.",
+    "sourceUrl": "https://github.com/tommihab/Hebron-Analysis-Earth-Observation"
+  },
+  {
+    "center": [
+      35.16619,
+      31.37662
+    ],
+    "zoom": 14.5,
+    "pitch": 40,
+    "bearing": 0,
+    "layers": [],
+    "id": "khirbet",
+    "title": "A closer look at Khirbet al-Fakheit",
+    "label": "01 / Masafer Yatta",
+    "marker": true,
+    "paragraphs": [
+      "Our optical analysis examines a 1 × 1 km area around Khirbet al-Fakheit in Masafer Yatta. GeoMOLG RGB orthophotos from 2021, 2022 and 2023 provide the historical observations.",
+      "The map centres on the documented study location. The dated figures show the actual analysis; the background map is present-day orientation context."
+    ],
+    "image": "https://raw.githubusercontent.com/tommihab/Hebron-Analysis-Earth-Observation/cddb439bc68c6d3392ce99f4d3e9834a57976661/results/khirbet_orthophoto/Graphics/Full_tile_21_22_23.png",
+    "imageAlt": "Side-by-side orthophotos of the full Khirbet al-Fakheit study area in 2021, 2022 and 2023.",
+    "imageCaption": "GeoMOLG orthophotos, 2021–2023. Open the figure for a full-size view.",
+    "sourceUrl": "https://github.com/tommihab/Hebron-Analysis-Earth-Observation/blob/cddb439bc68c6d3392ce99f4d3e9834a57976661/docs/findings/khirbet_orthophoto_results.md"
+  },
+  {
+    "center": [
+      35.16619,
+      31.37662
+    ],
+    "zoom": 16,
+    "pitch": 0,
+    "bearing": 0,
+    "layers": [],
+    "id": "buildings",
+    "title": "Mapping buildings from aerial imagery",
+    "label": "02 / Optical method",
+    "paragraphs": [
+      "We applied the pretrained HOTOSM DINOv3 Buildings Small model to identify building pixels in each year's imagery. The original approximately 15 cm orthophotos were resampled to approximately 30 cm.",
+      "The final run used 256 × 256-pixel windows, a stride of 192 pixels and a building probability threshold of 0.30. Predictions from overlapping windows were averaged before the binary masks were created."
+    ],
+    "image": "https://raw.githubusercontent.com/tommihab/Hebron-Analysis-Earth-Observation/cddb439bc68c6d3392ce99f4d3e9834a57976661/results/khirbet_orthophoto/Graphics/Zoom_Building_Segementation_21_22_23.png",
+    "imageAlt": "Detailed building segmentation overlays for the three observation years.",
+    "imageCaption": "Model predictions over the original imagery. Segmentation outlines are predictions and may differ between years.",
+    "sourceUrl": "https://github.com/tommihab/Hebron-Analysis-Earth-Observation/blob/cddb439bc68c6d3392ce99f4d3e9834a57976661/docs/methodology/khirbet_orthophoto_building_change.md"
+  },
+  {
+    "center": [
+      35.16619,
+      31.37662
+    ],
+    "zoom": 16,
+    "pitch": 0,
+    "bearing": 0,
+    "layers": [],
+    "id": "changes",
+    "title": "Where the building masks differ",
+    "label": "03 / Potential gain and loss",
+    "paragraphs": [
+      "Comparing the 2021 and 2023 building masks pixel by pixel highlights potential gains and losses. Blue indicates stable predicted building coverage, green potential gain and red potential loss.",
+      "The comparison identifies locations to inspect more closely. Small shifts in image alignment or building outlines can create paired gain and loss signals around an unchanged structure."
+    ],
+    "image": "https://raw.githubusercontent.com/tommihab/Hebron-Analysis-Earth-Observation/cddb439bc68c6d3392ce99f4d3e9834a57976661/results/khirbet_orthophoto/Graphics/Zoom_image_Building_change_detection_21_23.png",
+    "imageAlt": "2021 and 2023 orthophotos beside a detailed map of stable buildings and potential gains and losses.",
+    "imageCaption": "2021–2023 comparison: blue = stable predicted coverage; green = potential gain; red = potential loss.",
+    "note": "These are model-based change candidates, not independently confirmed construction or demolition.",
+    "sourceUrl": "https://github.com/tommihab/Hebron-Analysis-Earth-Observation/blob/cddb439bc68c6d3392ce99f4d3e9834a57976661/docs/findings/khirbet_orthophoto_results.md"
+  },
+  {
+    "center": [
+      35.16619,
+      31.37662
+    ],
+    "zoom": 16,
+    "pitch": 0,
+    "bearing": 0,
+    "layers": [],
+    "id": "results",
+    "title": "A small net decrease, larger gross differences",
+    "label": "04 / Results",
+    "paragraphs": [
+      "Detected building area increased from 2021 to 2022, then decreased in 2023. Across the full period, model-detected coverage declined by 246.86 m², or 7.55% relative to 2021.",
+      "The 2021–2023 comparison recorded 1,083.44 m² of potential gain and 1,330.30 m² of potential loss, while 1,938.45 m² remained consistently classified as buildings. Large gross differences alongside a smaller net change warrant careful visual checking."
+    ],
+    "statistics": {
+      "caption": "Model-detected building area",
+      "headers": [
+        "Year",
+        "Area (m²)"
+      ],
+      "rows": [
+        [
+          "2021",
+          "3,268.75"
+        ],
+        [
+          "2022",
+          "3,542.51"
+        ],
+        [
+          "2023",
+          "3,021.89"
+        ]
+      ]
+    },
+    "image": "https://raw.githubusercontent.com/tommihab/Hebron-Analysis-Earth-Observation/cddb439bc68c6d3392ce99f4d3e9834a57976661/results/khirbet_orthophoto/Graphics/Building_area_statistics.png",
+    "imageAlt": "Chart of detected building area in 2021, 2022 and 2023.",
+    "imageCaption": "Areas describe predicted building coverage. The percentage change uses 2021 detected building area as its denominator.",
+    "sourceUrl": "https://github.com/tommihab/Hebron-Analysis-Earth-Observation/blob/cddb439bc68c6d3392ce99f4d3e9834a57976661/results/khirbet_orthophoto/statistics/Khirbet_Building_Statistics_Combined.csv"
+  },
+  {
+    "center": [
+      35.16619,
+      31.37662
+    ],
+    "zoom": 15,
+    "pitch": 0,
+    "bearing": 0,
+    "layers": [],
+    "id": "limits",
+    "title": "What the evidence can support",
+    "label": "05 / Interpretation and uncertainty",
+    "paragraphs": [
+      "The analysis maps differences in predicted building coverage; it does not establish who caused a change or why. No independent building reference dataset or quantitative accuracy assessment is documented.",
+      "Residual image misalignment, roof appearance, shadows, illumination and threshold sensitivity can all affect the result. SIFT/RANSAC registration was tested separately but was not applied because it showed no clear improvement.",
+      "A useful next step is to review individual candidates on the original dated imagery, assess positional offsets and compare building objects using a justified overlap tolerance."
+    ],
+    "note": "Research status: preliminary and not independently validated.",
+    "sourceUrl": "https://github.com/tommihab/Hebron-Analysis-Earth-Observation/blob/cddb439bc68c6d3392ce99f4d3e9834a57976661/docs/findings/khirbet_orthophoto_results.md"
+  },
+  {
+    "id": "contributions",
+    "title": "More places, complementary observations",
+    "label": "Next / Group contributions",
+    "center": [
+      35.1,
+      31.48
+    ],
+    "zoom": 10,
+    "pitch": 35,
+    "bearing": 0,
+    "layers": [],
+    "paragraphs": [
+      "The story will grow by location. Each new chapter can bring together optical imagery, radar observations, existing geospatial products and contextual sources where those analyses actually overlap.",
+      "The analysis repository already contains regional Hebron land-cover work and case studies for Wadi Sa'ir and Al Fawwar. These can be integrated after their figures, dates and interpretations are checked together.",
+      "Optical group: Ashley Zhang, Rocío López, Axcel Ishimwe and Tommi Haberstock. GeoHumanitarian Action, University of Salzburg."
+    ],
+    "sourceUrl": "https://github.com/tommihab/Hebron-Analysis-Earth-Observation"
+  }
+]
+</script><script id="layer-data" type="application/json">[]
+</script><script>window.addEventListener("DOMContentLoaded", () => {/* Static application: content lives in data/chapters.json; optional polygons in data/layers.json. */
+const $ = (id) => document.getElementById(id);
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const markers = new Map();
+let map, chapters, layerDefinitions = [], activeId, exploring = false, terrainEnabled = true;
+function status(message) { $('status').textContent = message; }
+async function json(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(`Cannot load ${path} (${response.status})`);
+  return response.json();
+}
+function text(tag, value, className) {
+  const element = document.createElement(tag); element.textContent = value;
+  if (className) element.className = className;
+  return element;
+}
+function activate(id, scroll = false) {
+  const chapter = chapters.find(c => c.id === id);
+  if (!chapter) return;
+  const changed = activeId !== id; activeId = id;
+  document.querySelectorAll('#chapter-nav a').forEach(a => a.setAttribute('aria-current', String(a.hash === `#${id}`)));
+  markers.forEach((element, key) => {element.classList.toggle('active', key === id); element.setAttribute('aria-pressed', String(key === id));});
+  if (map?.isStyleLoaded()) {
+    layerDefinitions.forEach(layer => {
+      if (map.getLayer(layer.id)) map.setLayoutProperty(layer.id, 'visibility', (chapter.layers || []).includes(layer.id) ? 'visible' : 'none');
+    });
+    if (!exploring && (changed || scroll)) map.flyTo({center:chapter.center,zoom:chapter.zoom,pitch:chapter.pitch,bearing:chapter.bearing,duration:reducedMotion.matches ? 0 : 1800});
+  }
+  if (scroll) {
+    // Immediate chapter navigation prevents intermediate scroll chapters from stealing the camera.
+    document.getElementById(id).scrollIntoView({behavior:'instant',block:'start'});
+    history.replaceState(null, '', `#${id}`);
+  }
+}
+function setExploring(value) {
+  exploring = value; $('explore').setAttribute('aria-pressed', String(value));
+  $('explore').textContent = value ? 'Resume story' : 'Explore map';
+  if (map) { if (value) map.scrollZoom.enable(); else map.scrollZoom.disable(); }
+  if (!value) activate(activeId, true);
+}
+async function start() {
+  chapters = JSON.parse(document.getElementById('story-data').textContent);
+  chapters.forEach((chapter, index) => {
+    const section = document.createElement('section');section.className = 'chapter';section.id = chapter.id;
+    section.append(text('p',chapter.label,'eyebrow'),text(index ? 'h2' : 'h1',chapter.title));
+    chapter.paragraphs.forEach(p => section.append(text('p',p)));
+    if (chapter.image) {
+      const figure = document.createElement('figure'), image = document.createElement('img');
+      image.src = chapter.image;image.alt = chapter.imageAlt || '';image.loading = 'lazy';
+      const imageLink = document.createElement('a');imageLink.href = chapter.image;imageLink.target = '_blank';imageLink.rel = 'noopener';imageLink.title = 'Open full-size figure';imageLink.append(image);figure.append(imageLink);
+      image.addEventListener('error',()=>{image.alt = 'Figure unavailable. View the original in the analysis repository linked below.';});
+      if (chapter.imageCaption) figure.append(text('figcaption',chapter.imageCaption));section.append(figure);
+    }
+    if (chapter.note) section.append(text('p',chapter.note,'placeholder'));
+    if (chapter.statistics) {
+      const table = document.createElement('table');table.append(text('caption',chapter.statistics.caption));
+      const head=document.createElement('thead'), header=document.createElement('tr');
+      chapter.statistics.headers.forEach(value=>{const cell=text('th',value);cell.scope='col';header.append(cell);});head.append(header);table.append(head);
+      const body=document.createElement('tbody');chapter.statistics.rows.forEach(row=>{const tr=document.createElement('tr');row.forEach((value,i)=>{const cell=text(i ? 'td' : 'th',String(value));if(!i)cell.scope='row';tr.append(cell);});body.append(tr);});table.append(body);section.append(table);
+    }
+    if (chapter.source) section.append(text('p',chapter.source,'source'));
+    if (chapter.sourceUrl) {const link=text('a','Read the analysis and source documentation');link.href=chapter.sourceUrl;link.target='_blank';link.rel='noopener';section.append(link);}
+    $('chapters').append(section);
+    const link = text('a',String(index + 1).padStart(2,'0'));link.href = `#${chapter.id}`;link.setAttribute('aria-label',chapter.title);
+    link.addEventListener('click',event => {event.preventDefault();setExploring(false);activate(chapter.id,true);});$('chapter-nav').append(link);
+  });
+  activeId = chapters.some(c => `#${c.id}` === location.hash) ? location.hash.slice(1) : chapters[0].id;
+  const observer = new IntersectionObserver(entries => {
+    const candidate = entries.filter(entry => entry.isIntersecting).sort((a,b) => a.boundingClientRect.top-b.boundingClientRect.top)[0];
+    if (candidate) activate(candidate.target.id);
+  }, {rootMargin:window.innerWidth <= 760 ? '-60% 0px -15% 0px' : '-25% 0px -50% 0px'});
+  document.querySelectorAll('.chapter').forEach(section => observer.observe(section));
+  $('reset').addEventListener('click',()=> {setExploring(false);activate(chapters[0].id,true);});
+  $('explore').addEventListener('click',()=>setExploring(!exploring));
+  $('terrain').addEventListener('click',()=> {
+    if (!map?.isStyleLoaded()) return;
+    terrainEnabled = !terrainEnabled;map.setTerrain(terrainEnabled ? {source:'terrain',exaggeration:1} : null);
+    $('terrain').setAttribute('aria-pressed',String(terrainEnabled));
+  });
+  if (!window.maplibregl) throw new Error('Map library unavailable. Check your internet connection; the story text remains readable.');
+  const initial = chapters.find(c=>c.id === activeId);
+  map = new maplibregl.Map({container:'map',center:initial.center,zoom:initial.zoom,pitch:initial.pitch,bearing:initial.bearing,maxZoom:17,
+    style:{version:8,sources:{
+      basemap:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'},
+      terrain:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:15,attribution:'Terrain: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen / source credits</a>'}
+    },layers:[{id:'basemap',type:'raster',source:'basemap'}]}
+  });
+  map.scrollZoom.disable();map.addControl(new maplibregl.NavigationControl(),'top-right');map.addControl(new maplibregl.ScaleControl(),'bottom-right');
+  map.on('error',()=>status('A map resource could not load. Check your connection; you can still read the story.'));
+  map.on('load',async()=> {
+    map.setTerrain({source:'terrain',exaggeration:1});status('');
+    let number = 0;
+    chapters.filter(c=>c.marker).forEach(chapter => {
+      const button = text('button',String(++number),'marker');button.setAttribute('aria-label',`Open chapter: ${chapter.title}`);
+      button.addEventListener('click',()=>{setExploring(false);activate(chapter.id,true);});
+      new maplibregl.Marker({element:button}).setLngLat(chapter.center).addTo(map);markers.set(chapter.id,button);
+    });
+    try {
+      layerDefinitions = JSON.parse(document.getElementById('layer-data').textContent);
+      for (const layer of layerDefinitions) {
+        map.addSource(layer.id,{type:'geojson',data:layer.path});
+        map.addLayer({id:layer.id,type:'fill',source:layer.id,layout:{visibility:'none'},paint:{'fill-color':layer.color || '#ac552f','fill-opacity':0.55}});
+      }
+      activate(activeId,true);
+    } catch (error) {status(error.message);}
+  });
+}
+start().catch(error=>{console.error(error);status(error.message);});
+});</script></body>
+</html>
