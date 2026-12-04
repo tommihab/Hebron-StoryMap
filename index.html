@@ -39,7 +39,7 @@ table{width:100%;border-collapse:collapse;margin:24px 0;font-size:14px}caption{t
 const $ = (id) => document.getElementById(id);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const markers = new Map();
-let map, chapters, layerDefinitions = [], activeId, exploring = false, terrainEnabled = true;
+let map, chapters, layerDefinitions = [], activeId, exploring = false, terrainEnabled = true, mapReady = false;
 function status(message) { $('status').textContent = message; }
 async function json(path) {
   const response = await fetch(path);
@@ -57,7 +57,7 @@ function activate(id, scroll = false) {
   const changed = activeId !== id; activeId = id;
   document.querySelectorAll('#chapter-nav a').forEach(a => a.setAttribute('aria-current', String(a.hash === `#${id}`)));
   markers.forEach((element, key) => {element.classList.toggle('active', key === id); element.setAttribute('aria-pressed', String(key === id));});
-  if (map?.isStyleLoaded()) {
+  if (mapReady) {
     layerDefinitions.forEach(layer => {
       const visible = (chapter.layers || []).includes(layer.id) || layer.persistent;
       if (map.getLayer(layer.id)) map.setLayoutProperty(layer.id, 'visibility', visible ? 'visible' : 'none');
@@ -78,10 +78,11 @@ function activate(id, scroll = false) {
   }
 }
 function setExploring(value) {
+  const wasExploring = exploring;
   exploring = value; $('explore').setAttribute('aria-pressed', String(value));
   $('explore').textContent = value ? 'Resume story' : 'Explore map';
   if (map) { if (value) map.scrollZoom.enable(); else map.scrollZoom.disable(); }
-  if (!value) activate(activeId, true);
+  if (!value && wasExploring) activate(activeId, true);
 }
 async function start() {
   chapters = JSON.parse(document.getElementById('story-data').textContent);
@@ -118,7 +119,7 @@ async function start() {
   $('reset').addEventListener('click',()=> {setExploring(false);activate(chapters[0].id,true);});
   $('explore').addEventListener('click',()=>setExploring(!exploring));
   $('terrain').addEventListener('click',()=> {
-    if (!map?.isStyleLoaded()) return;
+    if (!mapReady) return;
     terrainEnabled = !terrainEnabled;map.setTerrain(terrainEnabled ? {source:'terrain',exaggeration:1} : null);
     $('terrain').setAttribute('aria-pressed',String(terrainEnabled));
   });
@@ -133,6 +134,7 @@ async function start() {
   map.scrollZoom.disable();map.addControl(new maplibregl.NavigationControl(),'top-right');map.addControl(new maplibregl.ScaleControl(),'bottom-right');
   map.on('error',()=>status('A map resource could not load. Check your connection; you can still read the story.'));
   map.on('load',async()=> {
+    mapReady = true;
     map.setTerrain({source:'terrain',exaggeration:1});status('');
     let number = 0;
     chapters.filter(c=>c.marker).forEach(chapter => {
