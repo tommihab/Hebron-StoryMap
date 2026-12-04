@@ -8,6 +8,8 @@ An English-language, place-based interactive story built with JavaScript, MapLib
 - 3D terrain toggle, overview and free map exploration.
 - Khirbet al-Fakheit optical analysis, 2021–2023: original imagery comparisons, building segmentation, change candidates, statistics and limitations.
 - Responsive desktop/mobile layout and reduced-motion support.
+- Al Fawwar built-up change: revised v2 methods, filtered gain/loss statistics and class-specific visual checks.
+- Seven study-boundary layers: four supplied regional AOIs, the Khirbet 1 km square, the Fawwar camp and its 200 m surrounding ring.
 - Space for additional locations and group contributions.
 
 ## Code and editing
@@ -46,3 +48,14 @@ Optical group: Ashley Zhang, Rocío López, Axcel Ishimwe and Tommi Haberstock. 
 ## Validation
 
 Chapter structure, source URL format, image descriptions, statistics table shape and JavaScript syntax checked. Visual browser testing remains pending.
+## AOI provenance
+
+The supplied Hebron, Beit Ummar, Dura–Qilqis–Yatta and Masafer Yatta polygons are study/request areas, not administrative boundaries. Their coordinates are preserved; unnecessary exported popup HTML and altitude values are removed. Khirbet's 1 × 1 km window reproduces the notebook's EPSG:28191 square construction around its documented centre.
+
+The Fawwar camp polygon comes from data/fawwar/fawwar_camp_boundary.gpkg in the analysis repository. Its stored CRS is EPSG:3857; it was projected to the analysis CRS EPSG:2039 before measuring area and making the 200 m surrounding ring. The ring excludes the camp. The camp area is approximately 284,034 m². Display boundaries describe geometry; reported analysis statistics use valid image pixels.
+
+## Fawwar source consistency
+
+The Fawwar chapters use README_FAWWAR_BUILTUP_ANALYSIS.md (v2, noise-reduced). The older CSVs and figures in results/Fawwar_buildup_change describe a different run and are not combined with the v2 statistics. No v2 change raster is displayed as an overlay. Potential gain/loss remains classification-based; 8/20 loss samples and 16/20 gain samples were judged correct. The 62/80 overall sample agreement is not an area-weighted map accuracy estimate.
+
+Fawwar's acquisition dates are 2022-02-02 and 2026-01-29. Camp filtered gain/loss: 1,498 / 1,372 m²; surrounding ring: 22,410 / 7,923 m². Net differences of +126 and +14,487 m² are derived from those reported rounded values.
