@@ -61,7 +61,7 @@ The Fawwar chapters use README_FAWWAR_BUILTUP_ANALYSIS.md (v2, noise-reduced). T
 Fawwar's acquisition dates are 2022-02-02 and 2026-01-29. Camp filtered gain/loss: 1,498 / 1,372 m²; surrounding ring: 22,410 / 7,923 m². Net differences of +126 and +14,487 m² are derived from those reported rounded values.
 ## Topic navigation and regional Hebron update
 
-The header now provides five labelled topic dots: Overview, Khirbet al-Fakheit, Al Fawwar, Hebron AOI and Next steps. Slide numbers restart at 1 for each topic; Previous, Next slide and Next topic controls connect the sections. All direct chapter URL fragments are retained.
+The header provides six labelled topic dots: Overview, Khirbet al-Fakheit, Al Fawwar, Hebron AOI, Wadi Sa’ir and Next steps. Slide numbers restart at 1 for each topic; Previous, Next slide and Next topic controls connect the sections. All direct chapter URL fragments are retained.
 
 The top-left Basemap selector switches between OpenStreetMap and Esri World Imagery. The 3D terrain toggle works with both. Satellite and terrain are orientation layers, not a local survey DTM or date-matched evidence. World Imagery attribution: Esri, Vantor, Earthstar Geographics and the GIS User Community. Service metadata: https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer
 
@@ -70,3 +70,13 @@ The regional Hebron topic embeds the original public ArcGIS Experience directly 
 Five regional slides cover the AOI, Sentinel-2 MSAVI2 vegetation decline, Dynamic World built-up probability changes, overlap and limitations. The statistical comparison is June–September 2020–2022 versus June–September 2026. Reported detections: vegetation loss 457.23 ha (4.96% of baseline vegetation), built-up expansion 418.91 ha (2.71% of baseline built-up), reduction 7.47 ha (0.05% of baseline built-up). The reported 11.89 ha overlap is included in both categories, not an additional area or proof of causation. The app's 2020 imagery layer label is distinguished from the statistical multi-year baseline.
 
 Regional source documents: docs/findings/hebron_landcover_results.md, docs/methodology/hebron_vegetation_change.md, docs/methodology/hebron_builtup_change.md and results/hebron_landcover_change/statistics/hebron_change_summary.csv in the original analysis repository. Results remain preliminary and not independently validated.
+
+## Wadi Sa’ir: sources and scope
+
+Five slides cover Rocío López’s 2021–2023 tree-cover analysis: place, method, results, detailed change map and limitations. The W marker uses the approximate centre recorded in README_ORTHOPHOTO_ANALYSIS_WADI_SAIR.md: 35.180432 E, 31.598383 N. No classification boundary or georeferenced change overlay is inferred.
+
+Sources are pinned to analysis commit cddb439bc68c6d3392ce99f4d3e9834a57976661. The presentation is presentation slides/GeoHum_Action_Hebron_Optical_Analysis.pdf, pages 16–21. A local copy was matched exactly to the repository blob SHA e27ecbcabdb0c20b4d234d29c3e21cea81e67bf5 before use. Original slides 19 and 20 are rendered as figures and embedded in index.html; the figures link to the source presentation. Third-party imagery retains its original attribution and rights.
+
+The README documents a 1 km square imagery window and a separate classification ROI; presentation page 17 reports a 1.27 km² custom AOI. Their relationship is unresolved. Consequently the story reports the presentation’s 0.41 ha gain and 0.24 ha loss, plus the arithmetic +0.17 ha difference, without inventing an AOI percentage or a matching polygon. Independent Random Forest models, manual year-specific training samples, approximately 4 m² SLIC objects and four classes are documented. The introductory building-model reference in the README conflicts with its own method table and the presentation; it is not used as the Wadi method.
+
+The presentation’s other analyses include different processing versions (including Khirbet values that differ from the final notebook results). Those statistics have not replaced the existing source-consistent topics. Wadi results are classified tree-cover change, not verified olive-tree planting/removal. Seasonality, illumination, crown growth, alignment and classification consistency require review. No independent accuracy assessment is documented.
