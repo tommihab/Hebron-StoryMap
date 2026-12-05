@@ -235,6 +235,7 @@ async function start() {
     const expanded=$('map-panel').classList.toggle('expanded');
     $('expand-map').setAttribute('aria-expanded',String(expanded));$('expand-map').textContent=expanded?'Return to story':'Expand map';
     if(mapReady)map.resize();
+    if(!expanded) activate(activeId,true);
   });
   document.addEventListener('keydown',event=>{if(event.key==='Escape' && $('map-panel').classList.contains('expanded'))$('expand-map').click();});
   $('arcgis-frame').addEventListener('load',()=>{$('arcgis-loading').hidden=true;});
