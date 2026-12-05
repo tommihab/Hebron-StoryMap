@@ -59,3 +59,14 @@ The Fawwar camp polygon comes from data/fawwar/fawwar_camp_boundary.gpkg in the 
 The Fawwar chapters use README_FAWWAR_BUILTUP_ANALYSIS.md (v2, noise-reduced). The older CSVs and figures in results/Fawwar_buildup_change describe a different run and are not combined with the v2 statistics. No v2 change raster is displayed as an overlay. Potential gain/loss remains classification-based; 8/20 loss samples and 16/20 gain samples were judged correct. The 62/80 overall sample agreement is not an area-weighted map accuracy estimate.
 
 Fawwar's acquisition dates are 2022-02-02 and 2026-01-29. Camp filtered gain/loss: 1,498 / 1,372 m²; surrounding ring: 22,410 / 7,923 m². Net differences of +126 and +14,487 m² are derived from those reported rounded values.
+## Topic navigation and regional Hebron update
+
+The header now provides five labelled topic dots: Overview, Khirbet al-Fakheit, Al Fawwar, Hebron AOI and Next steps. Slide numbers restart at 1 for each topic; Previous, Next slide and Next topic controls connect the sections. All direct chapter URL fragments are retained.
+
+The top-left Basemap selector switches between OpenStreetMap and Esri World Imagery. The 3D terrain toggle works with both. Satellite and terrain are orientation layers, not a local survey DTM or date-matched evidence. World Imagery attribution: Esri, Vantor, Earthstar Geographics and the GIS User Community. Service metadata: https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer
+
+The regional Hebron topic embeds the original public ArcGIS Experience directly in the left map panel using an iframe, with English controls (locale=en-gb). Its original swipe, layers and map controls are retained. The embedding does not synchronize its internal camera or controls with MapLibre. Story map / ArcGIS swipe switches views, and Expand map provides more room. The original app can also be opened separately. No ArcGIS account or API key is stored here.
+
+Five regional slides cover the AOI, Sentinel-2 MSAVI2 vegetation decline, Dynamic World built-up probability changes, overlap and limitations. The statistical comparison is June–September 2020–2022 versus June–September 2026. Reported detections: vegetation loss 457.23 ha (4.96% of baseline vegetation), built-up expansion 418.91 ha (2.71% of baseline built-up), reduction 7.47 ha (0.05% of baseline built-up). The reported 11.89 ha overlap is included in both categories, not an additional area or proof of causation. The app's 2020 imagery layer label is distinguished from the statistical multi-year baseline.
+
+Regional source documents: docs/findings/hebron_landcover_results.md, docs/methodology/hebron_vegetation_change.md, docs/methodology/hebron_builtup_change.md and results/hebron_landcover_change/statistics/hebron_change_summary.csv in the original analysis repository. Results remain preliminary and not independently validated.
