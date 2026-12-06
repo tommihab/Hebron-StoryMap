@@ -1,5 +1,9 @@
 # Review of additional Hebron story sources
 
+## Implementation update
+
+The available night-lights material, two-slide SAR summary, two-slide population comparison and cross-source reading guide have now been added. Both POICA cards include credited picture previews. The recommendations below preserve the review rationale; detailed layers, time series and independent validation remain missing. The current [README](README.md#missing-data-and-sources) lists the required inputs and preferred formats.
+
 Reviewed 6 December 2026. The existing optical topics retain their documented statistics. The two requested POICA reports have been added to the opening Khirbet and Wadi Sa'ir slides as attributed context; no incident-to-pixel match is asserted.
 
 ## Sources reviewed
@@ -43,4 +47,4 @@ Reviewed 6 December 2026. The existing optical topics retain their documented st
 
 The original joint StoryMap credits Existing Products (Ella Joyce Virayo, Favour Adeola Ajala, Shakthi Sriram Sivakumar, Stefani Stefani), Context (Theodoros Rodovitis, Chathurya Hetti Arachchi, Moses Mwania Mulyungi, Zeyad Zeid), SAR (Alade Ajibola, Samuel Appiah Kubi, Victor Chigozie Moses), and Optical (Luyao Zhang, Rocío López, Axcel Ishimwe, Tommi Haberstock). Add each group's credits with its contribution; resolve the existing Ashley/Luyao name variant before altering current credits.
 
-The next recommended implementation is a night-lights topic with the original chart, its source, a clear period/units caption and an explanation of what light can and cannot measure. Follow it with SAR and a cross-source comparison once their spatial layers and metadata are available.
+The remaining priority is to obtain source time series, spatial layers, metadata and validation for the new summaries, then build linked maps and numerical comparisons from those inputs. The supplied night-lights chart is displayed with its source and a period/units caption; it is not used to reconstruct raw monthly values.
