@@ -1,5 +1,11 @@
 # Hebron — A changing landscape
 
+## Context reports and review of other group analyses
+
+The opening Khirbet al-Fakheit and Wadi Sa'ir slides now include the requested Land Research Center / POICA reports as attributed contextual source cards. Reported event dates are 12 January 2022 (Al-Fakhit) and 29 August 2022 (Wadi Sa'ir). No article images, individual residents' names or unverified incident-to-pixel matches have been added. EO gain/loss statistics and topic slide counts remain unchanged.
+
+See [SOURCE_REVIEW.md](SOURCE_REVIEW.md) for a review of the original joint StoryMap, supporting Google document, Colab code and monthly VIIRS chart, including recommended next topics and source/version issues to resolve.
+
 ## Building change detection - Part 2
 
 The current story has seven topics and 28 slides. Axcel Ishimwe's separate Sentinel-2 Random Forest analysis adds seven slides: overview, seasonal inputs and training, persistence rules, annual gains, focus areas, disappearance and limitations. The topic starts at #builtup. Source: code/notebooks/README_OPTICAL_SENTINEL2.md at analysis commit cddb439bc68c6d3392ce99f4d3e9834a57976661, repository presentation pages 22-31, and the linked Google Slides (reviewed directly):

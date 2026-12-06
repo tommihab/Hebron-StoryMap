@@ -1,0 +1,46 @@
+# Review of additional Hebron story sources
+
+Reviewed 6 December 2026. The existing optical topics retain their documented statistics. The two requested POICA reports have been added to the opening Khirbet and Wadi Sa'ir slides as attributed context; no incident-to-pixel match is asserted.
+
+## Sources reviewed
+
+- [Original joint StoryMap](https://storymaps.arcgis.com/stories/6ca38338e4ef4b94b66eec23d6ddc292), including its methods, findings, comparison table and credits.
+- [West_Bank_GeoHum_Analysis document](https://docs.google.com/document/d/1ip4EA4dvlKMehlGKXYhq1mT7JiV8bIg4ITJkU3FpU3Q/edit?tab=t.0), read in full.
+- [hebron_lulc_timeseries.ipynb](https://colab.research.google.com/drive/1Ux05qu2jTJUxtIXInMCYniJkdU1bgaQo?usp=sharing), code and saved outputs reviewed without running or changing it.
+- [Monthly night-time radiance chart](https://drive.google.com/file/d/1Wsp8gZOx2STh2PgGItqEd1CqjcytMs-c/view), inspected visually. This is a PNG, not a document or dataset.
+- [Al-Fakhit report](https://poica.org/2022/01/the-occupation-demolishes-residential-and-agricultural-facilities-in-the-village-of-al-fakhit-in-masafer-yatta-south-of-hebron/) and [Wadi Sa'ir report](https://poica.org/2022/08/the-occupation-uproots-olive-trees-to-expand-a-military-point/), both prepared by the Land Research Center and published on POICA.
+
+## Recommended additions
+
+| Priority | Topic | What is ready to use | What to check before publication |
+|---|---|---|---|
+| 1 | Night lights: light is not a population count | Original StoryMap narrative, supporting document and supplied monthly-radiance chart. A short sequence can explain the signal, compare focus places and show why brighter nights do not establish population growth or an absence of displacement. | Obtain the underlying series and precise VIIRS processing, units, spatial summaries and date range. The supplied chart spans 2020–2026 and has twelve panels, including Telem; distinguish it from the document's 2020–2025 net-change map and eleven-place StoryMap overview. Avoid numerical trend estimates read from image pixels. |
+| 2 | Sentinel-1 building-change candidates | The joint StoryMap reports 43,525 buildings tested, 415 with lasting brightening and 88 demolition candidates. Explain complementary radar/optical signals and inspect selected candidates. | Obtain SAR method, observation dates, footprint source, candidate layers and tier definitions. The StoryMap says precision is unmeasured and Masafer Yatta is outside the tested area. Candidate labels are not confirmation. |
+| 3 | Population estimates and disagreement | The joint StoryMap compares WorldPop with IHME Populace and shows disagreement at small places. A side-by-side chapter could compare totals, local patterns and uncertainty. | Obtain original gridded products/tables, versions, dates, units and population-source metadata for the candidate overlay. Avoid treating estimates or density changes as observed displacement or headcounts. |
+| 4 | Existing-product comparison | The supplied notebook harmonises Dynamic World, Esri, WorldCover and MODIS into seven classes; it includes areas, trend tests, transitions and a 2021 agreement check. This can explain why product choice changes the answer. | Use common periods and comparable masks. Its configured outputs cover Dynamic World 2020–2026, Esri 2020–2024, WorldCover 2020/2021 and MODIS land cover 2020–2023. End-to-end changes from different periods cannot be compared directly. |
+| 5 | Where evidence agrees | Rebuild a compact cross-source table connecting optical, radar, settlement products, lights and population for shared places. | Align AOIs, place buffers, date windows, change definitions and validation status first. Differences are informative; totals are not interchangeable. |
+| 6 | Agricultural livelihoods and context | The document cites the 2021 PCBS agricultural census and discusses permanent crops, field crops and vegetables. This would give the vegetation analysis a clearer human context. | Verify the original census tables and distinguish governorate totals from the smaller project AOI. Retain photo attribution and check reuse rights before copying press photographs. |
+
+## Source consistency issues
+
+1. **Vegetation versions:** the document and joint StoryMap include four-category vegetation results for a 2025–2026 comparison, including 10.33 km² of significant loss. The current GitHub story uses the documented June–September 2026 workflow reporting 457.23 ha. Different periods, masks or processing runs must be reconciled before replacing or combining the figures.
+2. **Settlement-product versions:** the joint StoryMap's WSF summary mixes a 2020–2026 sentence with a 2020–2025 chart/caption. Check the original annual outputs before adding a headline growth value. Keep these results separate from the 351 ha Sentinel-2 persistence result.
+3. **Proximity is not ownership:** the document assigns expansion patches using existing locality/settlement layers and 1 km proximity buffers. Such categories describe spatial proximity; they cannot establish who built a structure. Validate the dated reference layers, overlap rules and totals before using the reported areas.
+4. **Night lights:** the document proposes an OCHA displacement overlay but does not supply that layer here. Treat it as a planned comparison until data, dates and geography are checked.
+5. **Context-report dates:** Al-Fakhit reports an event on 12 January 2022; its page displays 5 July 2022. Wadi Sa'ir reports an event on 29 August 2022; its page displays 21 September 2022. URL months are not used as event dates.
+
+## Notes from the supplied notebook
+
+- The annual-area and transition calculations can support a reproducible methods story. The notebook's saved outputs have been reviewed, not independently reproduced.
+- The saved 2021 Dynamic World–Esri pixel agreement is 56.7%. This measures agreement between products, not accuracy against ground truth.
+- Four to seven annual values provide limited evidence for a long-term trend. The code applies linear regression and an original Mann–Kendall test to series of different lengths; do not present those tests as proof of causation or as comparable significance across all products.
+- The Hansen calculation begins with a 2000 canopy threshold of at least 30% and removes subsequent loss. Its saved zero result describes that particular mask, not the absence of trees, olive groves or vegetation in Hebron. The calculation does not add post-2000 tree gains.
+- The MODIS VCF calculation thresholds Percent_Tree_Cover at 10% and totals the resulting pixels. Calling this a verified olive-grove area or a complete forest definition would go beyond the calculation. A separate definition and suitability check is needed before inclusion.
+- The displayed date `2025-03-65` is not a calendar date. Review the date-format expression and saved-output provenance before using the notebook's availability check.
+- Do not run authentication, install cells or Earth Engine jobs merely to display the notebook in the story. Publish exported, attributed results after the relevant checks.
+
+## Credits to preserve
+
+The original joint StoryMap credits Existing Products (Ella Joyce Virayo, Favour Adeola Ajala, Shakthi Sriram Sivakumar, Stefani Stefani), Context (Theodoros Rodovitis, Chathurya Hetti Arachchi, Moses Mwania Mulyungi, Zeyad Zeid), SAR (Alade Ajibola, Samuel Appiah Kubi, Victor Chigozie Moses), and Optical (Luyao Zhang, Rocío López, Axcel Ishimwe, Tommi Haberstock). Add each group's credits with its contribution; resolve the existing Ashley/Luyao name variant before altering current credits.
+
+The next recommended implementation is a night-lights topic with the original chart, its source, a clear period/units caption and an explanation of what light can and cannot measure. Follow it with SAR and a cross-source comparison once their spatial layers and metadata are available.
