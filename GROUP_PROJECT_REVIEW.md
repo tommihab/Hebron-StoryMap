@@ -75,7 +75,7 @@ The original R2, R4 and R5 figures were decoded from saved notebook output; no n
 6. **WorldPop grids and population release documentation:** the WorldPop TIFFs used by the tables, producer unit/version metadata, common extraction geometries and independent local/census reference counts. Populace quarterly rasters and group summaries are now available.
 7. **Structured displacement/event evidence:** dated event table, source links, geometry/uncertainty and deduplication rules. The OCHA RGB map is insufficient.
 8. **Source-consistent spatial joins and totals:** exact 2026 expansion parcels/category exports, buffer overlap priorities, unrounded totals and reconciliation of 418.5 versus 418.91 ha; an authoritative focus-point set and common geography/period. The two vegetation-run versions also remain unresolved.
-9. **WSF source export and completed provenance package:** clipped first-detection raster/GeoPackage, validation sample/review, raw machine-readable annual series and the described datapackage with confirmed derived-data licensing. Script, tables and maps are available; these files were not delivered.
+9. **WSF source export and completed provenance package:** clipped first-detection raster/GeoPackage, validation sample/review, the described datapackage with confirmed derived-data licensing. Script, tables and maps are available; these files were not delivered.
 
 ## Recommended next improvements
 
