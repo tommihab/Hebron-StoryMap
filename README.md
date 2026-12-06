@@ -39,7 +39,6 @@ These are the concrete inputs needed for the next improvements. Existing summari
 | High | SAR methods and validation | Orbit/pass/polarisation, preprocessing, change rules, time series, tier definitions and labelled reference sample | Interpretation of radar changes and class-specific validation; the reported 415 brightening and 88 demolition candidates are not verified event counts |
 | High | WorldPop and IHME population grids and summaries | Exact product/release, years, GeoTIFFs, place-level CSVs, units, grid definitions and independent census/reference counts | Side-by-side density maps and defensible local comparisons. Modelled change cannot substitute for measured displacement |
 | High | Authoritative vegetation run and exports | Confirm period (2026 versus 2025-2026), baseline, masks, thresholds, class legend, GeoTIFFs and area CSVs | Reconcile the four-category 10.33 km2 significant-loss figure with the documented 457.23 ha workflow; do not combine these versions |
-| High | Public access to Part 2 ArcGIS Experience and dependencies | Published Experience, web map and layers accessible without sign-in | Embed the requested Part 2 swipe app. The supplied direct URL requested sign-in when checked; an external link is included instead |
 | High | Georeferenced optical outputs | GeoTIFF/COG/tile services for Khirbet building masks, Wadi classifications/change and Fawwar v2 gains/losses, with valid-data masks and CRS | Genuine historical map overlays and swipe comparisons rather than presentation figures |
 | High | Wadi image-window / classification-ROI relationship | Exact classification ROI and export metadata; reconcile README 1 km square and presentation 1.27 km2 AOI | Correct boundary overlay and area denominators. Only the documented location marker is currently plotted |
 | Medium | Existing-product exports from the supplied Colab | lulc_area_timeseries.csv, lulc_trends.csv, transition matrices, product/version metadata and masks | Common-period comparisons; the saved notebook uses different end years for Dynamic World, Esri, WorldCover and MODIS |
@@ -94,7 +93,7 @@ The deployable app is entirely in index.html: CSS, story-data JSON, layer-data J
 Existing public ArcGIS Experience:
 https://experience.arcgis.com/experience/b3d5ab018e5e46ba85facca4bc0b9f58
 
-Part 2 external comparison (sign-in requested at last check):
+Part 2 embedded comparison (public access confirmed 6 December 2026):
 https://experience.arcgis.com/experience/ab4d4a9387c14c509fc71211be23ab47
 
 ArcGIS camera/controls are not synchronised with MapLibre. Street/satellite basemaps and Mapzen terrain provide orientation, not date-matched evidence or a local survey DTM. Source presentation maps are static figures, not georeferenced overlays.
@@ -130,3 +129,9 @@ The four regional AOIs preserve supplied geometry with popup HTML and altitude r
 Content schema, topic contiguity, coordinate ranges, image/source metadata, table shapes and bundled JavaScript syntax are checked locally. Live browser checks cover the topic navigation, picture dialogs, chart/figure viewer and view transitions. No new EO accuracy assessment is claimed.
 
 For GitHub Pages: Settings > Pages > Deploy from a branch > main > / (root).
+
+## Persistent AOIs and public Part 2 map
+
+The four supplied regional AOI outlines remain visible in every MapLibre slide, including crop slides. The original geometry is preserved. Embedded ArcGIS maps and presentation figures have an independent, collapsible Project AOIs overview drawn from those same polygons; it is an orientation inset and does not imply synchronised cameras or extra layers inside the hosted ArcGIS apps. Local Khirbet and Fawwar boundaries remain specific to their topics.
+
+The Part 2 Experience now loads publicly and is embedded directly, with English controls requested. ArcGIS swipe, Story map and Analysis figure select the interactive app, AOI map and presentation figure. The locality-expansion topic uses the requested title, five-category method, 1 km buffers and the supplied reported areas; it is one topic rather than a duplicated app.

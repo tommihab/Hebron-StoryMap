@@ -56,3 +56,7 @@ Reviewed 6 December 2026. The existing optical topics retain their documented st
 The original joint StoryMap credits Existing Products (Ella Joyce Virayo, Favour Adeola Ajala, Shakthi Sriram Sivakumar, Stefani Stefani), Context (Theodoros Rodovitis, Chathurya Hetti Arachchi, Moses Mwania Mulyungi, Zeyad Zeid), SAR (Alade Ajibola, Samuel Appiah Kubi, Victor Chigozie Moses), and Optical (Luyao Zhang, Rocío López, Axcel Ishimwe, Tommi Haberstock). Add each group's credits with its contribution; resolve the existing Ashley/Luyao name variant before altering current credits.
 
 The remaining priority is to obtain source time series, spatial layers, metadata and validation for the new summaries, then build linked maps and numerical comparisons from those inputs. The supplied night-lights chart is displayed with its source and a period/units caption; it is not used to reconstruct raw monthly values.
+
+## Public Part 2 access and AOI update
+
+On 6 December 2026 the Part 2 Experience ab4d4a9387c14c509fc71211be23ab47 loaded publicly with its map and swipe control. It is now embedded rather than sign-in-only. The regional AOI outlines persist on every MapLibre slide; a separate AOI overview accompanies external apps and figures, whose cameras and layers are independent. The locality section now uses the supplied title, methods and reported results.
