@@ -263,7 +263,12 @@ async function start() {
     if(!mapReady)return;
     map.setLayoutProperty('satellite','visibility',$('basemap').value==='satellite'?'visible':'none');
   });
-  $('story-mode').addEventListener('click',()=>{regionalMode='story';figureMode=false;showArcgis(false);showAnalysisFigure(chapters.find(c=>c.id===activeId));});
+  $('story-mode').addEventListener('click',()=>{
+    const chapter=chapters.find(c=>c.id===activeId);
+    if(chapter.topic==='hebron') regionalMode='story';
+    if(chapter.mapFigure) figureMode=false;
+    showArcgis(false);showAnalysisFigure(chapter);
+  });
   $('analysis-mode').addEventListener('click',()=>{figureMode=true;activate(activeId);});
   $('arcgis-mode').addEventListener('click',()=>{
     if(chapters.find(c=>c.id===activeId)?.topic==='builtup') {
