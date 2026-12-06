@@ -6,7 +6,7 @@ Live: https://tommihab.github.io/Hebron-StoryMap/
 
 ## Included now
 
-The story has 13 topics and 44 slides. Each topic has its own numbered slides and a header entry; arrow controls reveal further topics.
+The story has 15 topics and 56 slides. Each topic has its own numbered slides and a header entry; arrow controls reveal further topics.
 
 - Khirbet al-Fakheit: high-resolution building segmentation and change candidates, 2021-2023.
 - Al Fawwar: filtered v2 built-up change and class-specific visual checks.
@@ -15,15 +15,17 @@ The story has 13 topics and 44 slides. Each topic has its own numbered slides an
 - Built-up change - Part 2: Axcel's annual Sentinel-2 Random Forest workflow, persistence rules, 351 ha during 2021-2025 and separate provisional 2026 detections.
 - Locality expansion: public ArcGIS swipe app, 1 km proximity-assignment method and reported 2026 areas (337, 11.5, 39 and 31 ha). Proximity is not ownership or builder identification.
 - Olives and vineyards: georeferenced 2020, 2026 and loss raster overlays directly in the map. Class 1 is olives and class 2 vineyards, confirmed by Tommi on 6 December 2026. Each numbered slide selects one layer.
-- Night lights: four slides using the supplied monthly-radiance chart, its interpretation, differing panel scales and limitations.
-- Radar: two slides summarising the SAR group's reported results, with candidate status and validation limits.
-- Population: two slides introducing WorldPop/IHME disagreement and a fair comparison with buildings and lights.
+- Reference context: native reference polygons, project/administrative geography and category-count reconciliation.
+- Settlement products: WSF first-detection methods, documented area results and unfinished validation.
+- Night lights: five slides, including the native 2020–2025 radiance-sign layer and separate monthly chart.
+- Radar: six slides with the saved candidate figure, track/method, geometry correction, noise comparison, inconclusive OCHA test and validation limits.
+- Population: four slides with source-table comparisons and native 2020 Q2/2025 Q3 Populace overlays using shared display classes.
 - Sources together: two slides comparing the evidence types and the verification needed.
 - Overview and Next steps connect these contributions.
 
 The Al-Fakhit and Wadi Sa'ir POICA report cards contain credited thumbnail photographs. Click View picture to open a small accessible picture window; Close picture or Escape closes it. Each preview links to the original report. Original Land Research Center watermarks are retained. The pictures illustrate the reports and are not matched EO observations.
 
-The Basemap selector switches between OpenStreetMap and Esri World Imagery; 3D terrain, exploration and overview controls are retained. Analysis figure / Story map switches between an original result figure and the orientation map where available; Expand map gives figures more room. Seven supplied/reconstructed study-boundary layers remain available. No missing candidate geometries or population rasters have been invented.
+The Basemap selector switches between OpenStreetMap and Esri World Imagery; 3D terrain, exploration and overview controls are retained. Analysis figure / Story map switches between an original result figure and the orientation map where available; Expand map gives figures more room. The original study boundaries remain, alongside context polygons, the documented SAR extent, native VIIRS and Populace layers, and crop overlays. No missing SAR candidate geometry is reconstructed from figures. The small AOI inset has been removed; legends and persistent regional AOI outlines are retained.
 
 ## Missing data and sources
 
@@ -33,18 +35,18 @@ These are the concrete inputs needed for the next improvements. Existing summari
 |---|---|---|---|
 | High | Crop-classification and loss methodology | Code/notebook, satellite/product and dates, training labels, model, seasonal compositing, loss formula including crop-to-crop switches, background/NoData definition and independent validation | Interpret the supplied GeoTIFFs and calculate defensible areas. Files and class names are now available; methods and validation are still missing |
 | High | Exact locality-assignment exports | Patch GeoJSON/GPKG with area, category and distances; exact reference releases, priority/overlap rules and per-category area CSV | Reconcile the rounded 418.5 ha sum with the separate 418.91 ha regional result and split inside-boundary from nearby assignments |
-| High | VIIRS monthly series and extraction metadata | CSV with place ID, month, radiance, unit, valid-observation count; GeoJSON/GPKG extraction polygons; product/version, masks and aggregation statistic | Reproducible interactive charts, matched periods, confidence/quality flags and a mapped night-lights layer |
+| High | VIIRS time series and processing | Monthly CSVs, product/version, masks, aggregation/difference formula, radiance units and extraction polygons | Reproducible charts and quantitative comparison. The native difference raster is now included; the chart uses 100 m focus buffers, not the WSF 1.5 km catchments |
 | High | Original high-resolution night-lights figure and creator credit | Original PNG/SVG/PDF or plotting code; confirmed author/group credit | Sharper export and full provenance. The current chart is the 1280-pixel Drive viewer preview linked to the supplied original file |
 | High | Sentinel-1 candidate and tested-building layers | GPKG/GeoJSON with building ID, geometry, candidate type/tier, dates, scores and tested coverage | Real candidate markers, footprint overlays and selected-building comparisons. Masafer Yatta is reported outside the tested SAR area |
-| High | SAR methods and validation | Orbit/pass/polarisation, preprocessing, change rules, time series, tier definitions and labelled reference sample | Interpretation of radar changes and class-specific validation; the reported 415 brightening and 88 demolition candidates are not verified event counts |
-| High | WorldPop and IHME population grids and summaries | Exact product/release, years, GeoTIFFs, place-level CSVs, units, grid definitions and independent census/reference counts | Side-by-side density maps and defensible local comparisons. Modelled change cannot substitute for measured displacement |
+| High | SAR reproducibility and independent validation | hebron_tools.py, exact modified pygeofetch modules/environment, labelled buildings and a quiet-period reference | Methods are now documented from the delivered notebook. Building validation was skipped; the OCHA test is not above chance. Injection power is not classification accuracy |
+| High | Remaining population inputs | Original WorldPop 2020/2025 TIFFs, producer release/unit metadata, authoritative geocoding and independent local/census counts | Populace rasters and group summary workbooks are now available. Confirm people-per-cell interpretation and shared AOIs before quantitative reuse |
 | High | Authoritative vegetation run and exports | Confirm period (2026 versus 2025-2026), baseline, masks, thresholds, class legend, GeoTIFFs and area CSVs | Reconcile the four-category 10.33 km2 significant-loss figure with the documented 457.23 ha workflow; do not combine these versions |
 | High | Georeferenced optical outputs | GeoTIFF/COG/tile services for Khirbet building masks, Wadi classifications/change and Fawwar v2 gains/losses, with valid-data masks and CRS | Genuine historical map overlays and swipe comparisons rather than presentation figures |
 | High | Wadi image-window / classification-ROI relationship | Exact classification ROI and export metadata; reconcile README 1 km square and presentation 1.27 km2 AOI | Correct boundary overlay and area denominators. Only the documented location marker is currently plotted |
 | Medium | Existing-product exports from the supplied Colab | lulc_area_timeseries.csv, lulc_trends.csv, transition matrices, product/version metadata and masks | Common-period comparisons; the saved notebook uses different end years for Dynamic World, Esri, WorldCover and MODIS |
-| Medium | WSF annual exports and metadata | Annual raster/vector layers and place-buffer CSVs; product release and consistent 2020-2025/2026 period | A source-consistent WSF chapter and comparison with the Sentinel-2 persistence analysis |
+| Medium | Remaining WSF exports and validation | Clipped first-detection GeoTIFF/GeoPackage, machine-readable series, sample/review files and FAIR datapackage | Script, methods, tables and maps now support the WSF chapter; missing source exports and unfinished review prevent direct WSF overlays and accuracy claims |
 | Medium | Dated incident locations and verification records | Event ID, source URL, date, point/footprint with positional uncertainty, verification notes and matched imagery dates | Match contextual news reports to specific image candidates without inferring causation from proximity |
-| Medium | OCHA displacement overlay proposed in the document | Dated event data, release/version, geometry and aggregation rules | A labelled contextual comparison with lights and population; no displacement overlay is currently fabricated |
+| Medium | Structured OCHA displacement / incident records | Dated event data, release/version, geometry/uncertainty and deduplication rules | The ArcGIS package contains an RGB OCHA map image, not a structured event table; it cannot provide the requested reproducible overlay |
 | Medium | Primary agricultural statistics | Exact PCBS/MoA 2021 census tables and geographic scope | Verify exact agricultural totals before publication; qualitative context is included |
 | Medium | Dataset/photo and group credits | Confirm chart creator, exact population/SAR source credits, photo reuse metadata and Ashley/Luyao name variant | Complete contribution and source attribution without silently changing existing names |
 | Optional | Larger article photographs | Source-approved high-resolution versions with credit metadata | Larger picture previews; current small credited thumbnails are adequate for article cards |
@@ -132,6 +134,14 @@ For GitHub Pages: Settings > Pages > Deploy from a branch > main > / (root).
 
 ## Persistent AOIs and public Part 2 map
 
-The four supplied regional AOI outlines remain visible in every MapLibre slide, including crop slides. The original geometry is preserved. Embedded ArcGIS maps and presentation figures have an independent, collapsible Project AOIs overview drawn from those same polygons; it is an orientation inset and does not imply synchronised cameras or extra layers inside the hosted ArcGIS apps. Local Khirbet and Fawwar boundaries remain specific to their topics.
+The four supplied regional AOI outlines remain visible in every MapLibre slide, including crop, night-light and population slides. The original geometry is preserved and outlines are drawn above raster overlays. The small AOI overview inset has been removed at the user’s request. Original embedded-app and figure legends remain available; their cameras and layers are independent. Local Khirbet and Fawwar boundaries remain specific to their topics.
 
 The Part 2 Experience now loads publicly and is embedded directly, with English controls requested. ArcGIS swipe, Story map and Analysis figure select the interactive app, AOI map and presentation figure. The locality-expansion topic uses the requested title, five-category method, 1 km buffers and the supplied reported areas; it is one topic rather than a duplicated app.
+
+## Group archive review and next priorities
+
+See [GROUP_PROJECT_REVIEW.md](GROUP_PROJECT_REVIEW.md) for the full source inventory, evidence-to-slide mapping, corrections, missing inputs and suggested next steps. The 152 MB archive was inspected through its presentations, notebooks and saved outputs, workbooks, geodatabase, nested ZIPs and ArcGIS package contents. No analysis/authentication cells were run. The review distinguishes missing files from methods/results that are now supplied.
+
+The strongest next step is a candidate-review workflow with aligned dated high-resolution imagery and independent labels. Then harmonise AOIs/dates, obtain machine-readable monthly series and missing candidate/optical outputs, and add common selectors and a small set of validated cross-source case studies. The headline gaps are validation, SAR spatial exports/helper code, optical change rasters, crop methods, structured event records and exact source/version/units metadata.
+
+Native population colours follow the supplied script’s people-per-original-40-m-cell interpretation, not the presentation’s loose density label; 2020 Q2 and 2025 Q3 use the same breaks. Reprojection is for display, not total calculation. The native VIIRS layer shows sign only; no magnitudes or trends are inferred without processing metadata. The archive’s OCHA map image is not used as event data.

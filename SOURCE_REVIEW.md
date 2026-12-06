@@ -60,3 +60,7 @@ The remaining priority is to obtain source time series, spatial layers, metadata
 ## Public Part 2 access and AOI update
 
 On 6 December 2026 the Part 2 Experience ab4d4a9387c14c509fc71211be23ab47 loaded publicly with its map and swipe control. It is now embedded rather than sign-in-only. The regional AOI outlines persist on every MapLibre slide; a separate AOI overview accompanies external apps and figures, whose cameras and layers are independent. The locality section now uses the supplied title, methods and reported results.
+
+## Group archive review — 7 December 2026
+
+The supplied GEOHUM_Westbank_GeoData.zip now fills several earlier gaps: WSF script/tables/maps, SAR notebook/methods/saved figures, Populace quarterly rasters and a native VIIRS difference layer are available. See [GROUP_PROJECT_REVIEW.md](GROUP_PROJECT_REVIEW.md) for the complete review, additions, consistency checks and remaining missing files. Earlier missing-data statements in this historical review are superseded by that document and the current README. The small AOI inset was removed; legends and persistent regional outlines remain.
