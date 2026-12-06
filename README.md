@@ -6,13 +6,15 @@ Live: https://tommihab.github.io/Hebron-StoryMap/
 
 ## Included now
 
-The story has 11 topics and 38 slides. Each topic has its own numbered slides and a header entry; arrow controls reveal further topics.
+The story has 13 topics and 44 slides. Each topic has its own numbered slides and a header entry; arrow controls reveal further topics.
 
 - Khirbet al-Fakheit: high-resolution building segmentation and change candidates, 2021-2023.
 - Al Fawwar: filtered v2 built-up change and class-specific visual checks.
 - Hebron AOI: regional MSAVI2 vegetation decline and Dynamic World probability changes, with the original public ArcGIS swipe Experience.
 - Wadi Sa'ir: object-based Random Forest tree-cover classification, presentation figures and limitations.
 - Built-up change - Part 2: Axcel's annual Sentinel-2 Random Forest workflow, persistence rules, 351 ha during 2021-2025 and separate provisional 2026 detections.
+- Locality expansion: public ArcGIS swipe app, 1 km proximity-assignment method and reported 2026 areas (337, 11.5, 39 and 31 ha). Proximity is not ownership or builder identification.
+- Olives and vineyards: georeferenced 2020, 2026 and loss raster overlays directly in the map. Class 1 is olives and class 2 vineyards, confirmed by Tommi on 6 December 2026. Each numbered slide selects one layer.
 - Night lights: four slides using the supplied monthly-radiance chart, its interpretation, differing panel scales and limitations.
 - Radar: two slides summarising the SAR group's reported results, with candidate status and validation limits.
 - Population: two slides introducing WorldPop/IHME disagreement and a fair comparison with buildings and lights.
@@ -29,6 +31,8 @@ These are the concrete inputs needed for the next improvements. Existing summari
 
 | Priority | Needed source or data | Preferred contents / format | What it enables |
 |---|---|---|---|
+| High | Crop-classification and loss methodology | Code/notebook, satellite/product and dates, training labels, model, seasonal compositing, loss formula including crop-to-crop switches, background/NoData definition and independent validation | Interpret the supplied GeoTIFFs and calculate defensible areas. Files and class names are now available; methods and validation are still missing |
+| High | Exact locality-assignment exports | Patch GeoJSON/GPKG with area, category and distances; exact reference releases, priority/overlap rules and per-category area CSV | Reconcile the rounded 418.5 ha sum with the separate 418.91 ha regional result and split inside-boundary from nearby assignments |
 | High | VIIRS monthly series and extraction metadata | CSV with place ID, month, radiance, unit, valid-observation count; GeoJSON/GPKG extraction polygons; product/version, masks and aggregation statistic | Reproducible interactive charts, matched periods, confidence/quality flags and a mapped night-lights layer |
 | High | Original high-resolution night-lights figure and creator credit | Original PNG/SVG/PDF or plotting code; confirmed author/group credit | Sharper export and full provenance. The current chart is the 1280-pixel Drive viewer preview linked to the supplied original file |
 | High | Sentinel-1 candidate and tested-building layers | GPKG/GeoJSON with building ID, geometry, candidate type/tier, dates, scores and tested coverage | Real candidate markers, footprint overlays and selected-building comparisons. Masafer Yatta is reported outside the tested SAR area |
@@ -42,7 +46,7 @@ These are the concrete inputs needed for the next improvements. Existing summari
 | Medium | WSF annual exports and metadata | Annual raster/vector layers and place-buffer CSVs; product release and consistent 2020-2025/2026 period | A source-consistent WSF chapter and comparison with the Sentinel-2 persistence analysis |
 | Medium | Dated incident locations and verification records | Event ID, source URL, date, point/footprint with positional uncertainty, verification notes and matched imagery dates | Match contextual news reports to specific image candidates without inferring causation from proximity |
 | Medium | OCHA displacement overlay proposed in the document | Dated event data, release/version, geometry and aggregation rules | A labelled contextual comparison with lights and population; no displacement overlay is currently fabricated |
-| Medium | Primary agricultural statistics and contextual layers | Exact PCBS/MoA 2021 census tables; dated locality/settlement/outpost layers and proximity-assignment rules | Agricultural context and cautious spatial associations; proximity does not identify a builder or owner |
+| Medium | Primary agricultural statistics | Exact PCBS/MoA 2021 census tables and geographic scope | Verify exact agricultural totals before publication; qualitative context is included |
 | Medium | Dataset/photo and group credits | Confirm chart creator, exact population/SAR source credits, photo reuse metadata and Ashley/Luyao name variant | Complete contribution and source attribution without silently changing existing names |
 | Optional | Larger article photographs | Source-approved high-resolution versions with credit metadata | Larger picture previews; current small credited thumbnails are adequate for article cards |
 
@@ -95,7 +99,21 @@ https://experience.arcgis.com/experience/ab4d4a9387c14c509fc71211be23ab47
 
 ArcGIS camera/controls are not synchronised with MapLibre. Street/satellite basemaps and Mapzen terrain provide orientation, not date-matched evidence or a local survey DTM. Source presentation maps are static figures, not georeferenced overlays.
 
-## Boundaries
+## Crop overlays and locality app
+
+Locality map: https://zgis.maps.arcgis.com/apps/instant/basic/index.html?appid=6869ab86404c49e99d1428cb2a0c70ec
+
+Reference data: https://data.humdata.org/dataset/state-of-palestine-settlements
+
+Crop data: https://drive.google.com/drive/folders/10Xge8b3U5q8n7BgHq11QG24jA2X0m28x
+
+The crop folder contains GeoTIFFs, not a crop shapefile. The editable project retains the original EPSG:4326 grids in data/crops, with hashes, transforms and value counts in metadata.json. scripts/prepare_crops.py creates transparent PNG overlays in EPSG:3857 using nearest-neighbour sampling at a 10 m display grid. This display conversion does not establish original sensor resolution. Exact projected corners place the overlays on MapLibre; all three PNGs are embedded in the published index.html, independent of Drive permissions. Class 0 is transparent and is not interpreted as verified crop absence. The grids extend beyond the project AOI and were not clipped further.
+
+The supplied loss raster is displayed independently, without recomputing change or totals. Its formula, crop-to-crop switch handling, acquisition dates and validation are still needed. Crop results remain separate from the MSAVI2 workflow. Agricultural context comes from the original joint StoryMap; its vegetation-index totals and vineyard photographs are not measurements from these rasters.
+
+Locality categories describe spatial proximity rather than ownership or actors. Their rounded areas sum to 418.5 ha; exact exports are needed to reconcile them with the separate regional 418.91 ha total. ArcGIS camera/controls are independent of MapLibre.
+
+## Study boundaries
 
 The four regional AOIs preserve supplied geometry with popup HTML and altitude removed. Khirbet's 1 km square follows the notebook construction in EPSG:28191. Fawwar's camp geometry was projected from its stored EPSG:3857 into analysis EPSG:2039 before measuring and buffering 200 m; the ring excludes the camp. Reported statistics apply to valid analysis pixels and need not equal geometric boundary area.
 

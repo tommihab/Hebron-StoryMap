@@ -1,5 +1,13 @@
 # Review of additional Hebron story sources
 
+## Locality and crop additions — 6 December 2026
+
+The public [locality-expansion app](https://zgis.maps.arcgis.com/apps/instant/basic/index.html?appid=6869ab86404c49e99d1428cb2a0c70ec) is now embedded in its own three-slide topic. The supplied 1 km proximity method and rounded results are included. Categories express spatial association, not ownership or builder identity. The rounded sum is 418.5 ha; reconcile it with the separate regional 418.91 ha export before asserting identical coverage. The exact reference releases, patch exports and overlap priorities remain needed.
+
+The [crop folder](https://drive.google.com/drive/folders/10Xge8b3U5q8n7BgHq11QG24jA2X0m28x) supplies three EPSG:4326 GeoTIFFs: 2020, 2026 and loss. Each is 5293 × 3657 pixels with values 0, 1 and 2. Tommi confirmed 1 = olives and 2 = vineyards on 6 December 2026. The supplied DBF has Value and Count fields but no class names. Original GeoTIFFs and SHA-256 metadata are preserved in the editable project. Three transparent, nearest-neighbour Web Mercator PNG overlays are embedded in the published HTML. No new classification, loss calculation or area estimate was performed.
+
+The original joint StoryMap was rechecked for agricultural text. Qualitative context on farming, olives, grapes and grape products is included. Its census figures await primary-table verification; its vegetation-index figures and vineyard photographs are separate evidence. Classification code, observation dates, training/validation, background semantics and the exact loss rule remain missing. The crop overlays show supplied mapped classes, not independently verified uprooting or a cause of change.
+
 ## Implementation update
 
 The available night-lights material, two-slide SAR summary, two-slide population comparison and cross-source reading guide have now been added. Both POICA cards include credited picture previews. The recommendations below preserve the review rationale; detailed layers, time series and independent validation remain missing. The current [README](README.md#missing-data-and-sources) lists the required inputs and preferred formats.
