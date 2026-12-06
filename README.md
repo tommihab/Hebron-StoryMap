@@ -1,5 +1,19 @@
 # Hebron — A changing landscape
 
+## Building change detection - Part 2
+
+The current story has seven topics and 28 slides. Axcel Ishimwe's separate Sentinel-2 Random Forest analysis adds seven slides: overview, seasonal inputs and training, persistence rules, annual gains, focus areas, disappearance and limitations. The topic starts at #builtup. Source: code/notebooks/README_OPTICAL_SENTINEL2.md at analysis commit cddb439bc68c6d3392ce99f4d3e9834a57976661, repository presentation pages 22-31, and the linked Google Slides (reviewed directly):
+https://docs.google.com/presentation/d/12dkekzb8my-sFD7sYX9lAAbk43zVzeMfpHxUPUj-IGw/edit
+
+Results are kept separate from the earlier Dynamic World topic. Persistent new built-up 2021-2025 is 351 ha (reported 2.7% relative to 12,765 ha in 2020); annual rounded values are 53, 51, 73, 65 and 109 ha, and 115 ha was classified as bare in 2020. The 431 ha first detected in 2026 is provisional. Clear-signal disappearance in 2022-2025 is 18.5 ha; a further 21.3 ha has low confidence. A summary slide mislabels 18.5 ha as new built-up; the dedicated loss slide and README resolve that inconsistency. Reference-sample agreement of 0.91 does not validate change detections independently.
+
+The 500 m grid summarises detections from 10 m pixels. It is not a building-count grid or 500 m classification. "Confirmed" means meeting the study's persistence rule. Five-pixel patches represent approximately 500 square metres. Independent very-high-resolution change validation remains pending.
+
+Original presentation pages 28, 29 and 30 are available as large figures in the map panel; page 27 accompanies the annual results. Analysis figure / Story map switches between the original figure and orientation map. Expand map enlarges the figure. Figures retain their source attribution and are embedded in index.html. They are static figures, not georeferenced raster overlays or a simulated swipe.
+
+The supplied short link https://arcg.is/1aK1fD2 and direct Experience URL below requested ArcGIS sign-in when checked. The comparison remains available as an external link; a sign-in page is not embedded as the default view. Public embedding requires the Experience and its dependent maps/layers to allow public access. Existing public Hebron vegetation swipe embedding is retained separately.
+https://experience.arcgis.com/experience/ab4d4a9387c14c509fc71211be23ab47
+
 An English-language, place-based interactive story built with JavaScript, MapLibre GL JS, HTML and CSS. A standalone web story, not an ArcGIS StoryMaps item.
 
 ## Included
