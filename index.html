@@ -38,7 +38,7 @@
 <div class="map-panel" id="map-panel" aria-label="Interactive map of the Hebron area">
 <div id="map"></div>
 <div class="map-tools">
-<label class="basemap-label">Basemap <select id="basemap" aria-label="Basemap"><option value="topographic">Topographic map</option><option value="street">Light grey map</option><option value="satellite">Satellite imagery</option></select></label>
+<label class="basemap-label">Basemap <select id="basemap" aria-label="Basemap"><option value="topographic">Land-use map</option><option value="street">Light grey map</option><option value="satellite">Satellite imagery</option></select></label>
 <button id="terrain" aria-pressed="true">3D terrain</button><button id="explore" aria-pressed="false">Explore map</button><button id="reset">Overview</button>
 </div>
 <div class="view-tools" aria-label="Map views"><button id="story-mode" aria-pressed="true">Story map</button><button id="arcgis-mode" aria-pressed="false">ArcGIS swipe</button><button id="analysis-mode" aria-pressed="false" hidden>Analysis figure</button><button id="expand-map" aria-expanded="false">Expand map</button></div>
@@ -347,12 +347,12 @@ async function start() {
   const initial=chapters.find(c=>c.id===activeId);
   map=new maplibregl.Map({container:'map',center:initial.center,zoom:initial.zoom,pitch:initial.pitch,bearing:initial.bearing,maxZoom:19,
     style:{version:8,sources:{
-      topographic:{type:'raster',tiles:['https://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'World Topographic Map: Esri, HERE, Garmin, Intermap, increment P, GEBCO, USGS, FAO, NPS, NRCAN, GeoBase, IGN, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, GIS User Community'},
+      topographic:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'},
       basemap:{type:'raster',tiles:['https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:16,attribution:'Light Gray Canvas: Esri, HERE, Garmin, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, GIS User Community'},
       grayLabels:{type:'raster',tiles:['https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:16},
       imagery:{type:'raster',tiles:['https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Imagery: <a href="https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer">Esri, Vantor, Earthstar Geographics, GIS User Community</a>'},
       terrain:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:15,attribution:'Terrain: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen / source credits</a>'}
-    },layers:[{id:'topographic',type:'raster',source:'topographic'},{id:'basemap',type:'raster',source:'basemap',layout:{visibility:'none'}},{id:'gray-labels',type:'raster',source:'grayLabels',layout:{visibility:'none'}},{id:'satellite',type:'raster',source:'imagery',layout:{visibility:'none'}}]}
+    },layers:[{id:'topographic',type:'raster',source:'topographic',paint:{'raster-saturation':-0.25,'raster-contrast':0.05}},{id:'basemap',type:'raster',source:'basemap',layout:{visibility:'none'}},{id:'gray-labels',type:'raster',source:'grayLabels',layout:{visibility:'none'}},{id:'satellite',type:'raster',source:'imagery',layout:{visibility:'none'}}]}
   });
   map.scrollZoom.disable();map.addControl(new maplibregl.NavigationControl(),'top-right');map.addControl(new maplibregl.ScaleControl(),'bottom-right');
   map.on('error',()=>status('A map resource could not load. The story and ArcGIS comparison are still available.'));

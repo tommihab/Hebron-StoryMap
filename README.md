@@ -24,7 +24,7 @@ The story has 13 topics and 53 slides. Each topic has its own numbered slides an
 
 The Al-Fakhit and Wadi Sa'ir POICA report cards retain their text, dates and links. Article photographs and picture previews have been removed from the story.
 
-The Basemap selector offers Esri World Topographic Map (default), Light Gray Canvas and World Imagery; 3D terrain, exploration and overview controls are retained. Analysis figure / Story map switches between an original result figure and the orientation map where available; Expand map gives figures more room. The original study boundaries remain, alongside context polygons, the documented SAR extent, native VIIRS and Populace layers, and crop overlays. No missing SAR candidate geometry is reconstructed from figures. The small AOI inset has been removed; legends and persistent regional AOI outlines are retained.
+The Basemap selector offers OpenStreetMap land-use map (default), Light Gray Canvas and World Imagery; 3D terrain, exploration and overview controls are retained. Analysis figure / Story map switches between an original result figure and the orientation map where available; Expand map gives figures more room. The original study boundaries remain, alongside context polygons, the documented SAR extent, native VIIRS and Populace layers, and crop overlays. No missing SAR candidate geometry is reconstructed from figures. The small AOI inset has been removed; legends and persistent regional AOI outlines are retained.
 
 ## Missing data and sources
 
@@ -146,7 +146,7 @@ Native population colours follow the supplied script’s people-per-original-40-
 
 ## Default basemap
 
-The default is Esri World Topographic Map, which adds land-cover colours, terrain shading and built-up detail. Light Gray Canvas and satellite imagery remain selectable in the same control. Basemaps provide orientation rather than date-matched analysis. Each service retains its on-map attribution. The original ArcGIS applications keep their own basemaps and controls.
+The default uses OpenStreetMap standard raster tiles, with saturation reduced by 25% and a small contrast adjustment. Its mapped vegetation, agricultural and built-up areas add colour without the full intensity of the standard style. Light Gray Canvas and satellite imagery remain selectable in the same control. Basemaps provide orientation rather than date-matched analysis. Each service retains its on-map attribution. The original ArcGIS applications keep their own basemaps and controls.
 
 ## Context expansion and narrative order (7 December 2026)
 
