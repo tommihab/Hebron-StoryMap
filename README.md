@@ -165,3 +165,15 @@ Reviewed every chapter against the supplied project materials. Reduced narrative
 Current order: Overview → Reference context → Settlement products → Regional change → Locality expansion → Khirbet al-Fakheit → Al Fawwar → Wadi Sa’ir → Olives and vineyards → Radar → Night lights → Population → Contributors. WSF provides the existing-product reference before the regional optical analyses.
 
 Halhul's clickable H marker opens its crop-topic slide. Position comes from a point inside the delivered Halhul locality polygon (Context/Vector/hackathlon.gdb, Palestinian_localities_Hebron, NAME=Halhul, OBJECTID_1=755), transformed to EPSG:4326. It locates the town; it is not an inferred footprint or centre of the screenshots. Source coordinates and derivation are retained in the editable project's data/halhul_poi.json.
+
+## Locality legend, Fawwar outline and narrative follow-up
+
+Locality expansion has a four-colour embedded-map legend: Palestinian localities (pink), Israeli settlements (blue), Israeli outposts (red), newly observed buildings in 2026 (purple). Labels follow Tommi's supplied key. It is not applied to unrelated native layers.
+
+Fawwar's ring has an inner outline coincident with the camp boundary. The camp outline is now drawn last, in brighter orange at 4 px, so the teal inner boundary cannot cover it. Geometry is unchanged.
+
+Night lights opens with the 2020–2025 gain/loss map, followed by the January 2020–September 2026 graphs. Original chapter anchors remain valid. Figure mode resets on entry to each night-lights slide.
+
+Reviewed https://arcg.is/DHm5C4 again; it resolves to https://storymaps.arcgis.com/stories/6ca38338e4ef4b94b66eec23d6ddc292. Added its MSF research question and the WSF hotspot areas after checking the workbook (Humsah 16.7 ha, Beit Ummar 15.0 ha, Qilqis 12.5 ha; 1.5 km catchments). Added olive/grape census areas, verified against PCBS/MoA book2671, page 240 (54,966 and 12,425 dunums; 73.6% and 16.6% of tree horticulture).
+
+Narrative now uses map/graph/analysis wording and first-person project language. Source credits remain. The older StoryMap's different WSF totals, earlier-run population correlation, category-based outpost growth claim and different vegetation-run totals were not merged into current results. The Ashley/Luyao credit variant remains among unresolved attribution details.
