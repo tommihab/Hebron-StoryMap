@@ -185,3 +185,7 @@ West_Bank_GeoHum_Analysis.pdf informed the opening credits, project question, im
 The [vegetation web map](https://arcg.is/iayGL4) publishes all four classes as one cached map service. The StoryMap labels the classes from the submitted slide. Its 2020–2022 to 2025–2026 comparison is distinct from the 2026-only potential decline analysis. The [VIIRS web map](https://www.arcgis.com/apps/mapviewer/index.html?webmap=82f4976efe2e4fa7bb503a5578a799e9) supplies the interactive radiance tiles. Its original viewer provides the focus and OCHA overlays. The separate SAR–population web map required sign-in, so its population source, units and class boundaries could not be verified.
 
 The vineyard swipe uses the two Kerem Navot figures already supplied with the project. [The original publication](https://www.972mag.com/israel-wine-industry-west-bank-settlers/) credits Marta Vidal and Meriem Laribi.
+
+## Khirbet interpretation and combined crop maps
+
+The Khirbet interpretation includes the supplied observation of shifted building detections and proposed IoU filtering; filtering has not been applied to the reported results. The 2020 and 2026 olive/vineyard classifications each display the same supplied 2020–2026 loss overlay. Vineyard loss is styled red to distinguish it from the purple vineyard classification; class values and mapped locations are unchanged. The separate loss slide has been merged into these two views.
