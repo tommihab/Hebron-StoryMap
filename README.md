@@ -209,3 +209,7 @@ After publishing an editor update, `editor-data.json` is the current editable co
 ## Shared editing (activation pending account setup)
 
 The editor now includes optional shared saving through a Cloudflare Worker and private D1 storage, with GitHub App sign-in and explicit publication. Source and setup instructions are in `cloud/SETUP.md`. Run `npm run check:shared` to test authorization, conflict handling, media storage and publication against simulated provider services. This does not verify live GitHub authentication. The existing GitHub Pages editor continues using local drafts until the Cloudflare deployment and GitHub App are configured.
+
+## Editor simplification
+
+Removed the separate global Map layers panel and GeoJSON-import interface. Per-slide map settings still let authors select existing layers; the four project AOIs remain persistent.
