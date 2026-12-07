@@ -6,13 +6,13 @@ Live: https://tommihab.github.io/Hebron-StoryMap/
 
 ## Included now
 
-The story has 15 topics and 56 slides. Each topic has its own numbered slides and a header entry; arrow controls reveal further topics.
+The story has 14 topics and 63 slides. Each topic has its own numbered slides and a header entry; arrow controls reveal further topics.
 
 - Khirbet al-Fakheit: high-resolution building segmentation and change candidates, 2021-2023.
 - Al Fawwar: filtered v2 built-up change and class-specific visual checks.
-- Hebron AOI: regional MSAVI2 vegetation decline and Dynamic World probability changes, with the original public ArcGIS swipe Experience.
+- Regional change: regional MSAVI2 vegetation decline and Dynamic World probability changes, followed by the annual persistence analysis, with both original public ArcGIS Experiences and a methods comparison.
 - Wadi Sa'ir: object-based Random Forest tree-cover classification, presentation figures and limitations.
-- Built-up change - Part 2: Axcel's annual Sentinel-2 Random Forest workflow, persistence rules, 351 ha during 2021-2025 and separate provisional 2026 detections.
+- Within Regional change: Axcel's annual Sentinel-2 Random Forest workflow, persistence rules, 351 ha during 2021-2025 and separate provisional 2026 detections.
 - Locality expansion: public ArcGIS swipe app, 1 km proximity-assignment method and reported 2026 areas (337, 11.5, 39 and 31 ha). Proximity is not ownership or builder identification.
 - Olives and vineyards: georeferenced 2020, 2026 and loss raster overlays directly in the map. Class 1 is olives and class 2 vineyards, confirmed by Tommi on 6 December 2026. Each numbered slide selects one layer.
 - Reference context: native reference polygons, project/administrative geography and category-count reconciliation.
@@ -23,7 +23,7 @@ The story has 15 topics and 56 slides. Each topic has its own numbered slides an
 - Sources together: two slides comparing the evidence types and the verification needed.
 - Overview and Next steps connect these contributions.
 
-The Al-Fakhit and Wadi Sa'ir POICA report cards contain credited thumbnail photographs. Click View picture to open a small accessible picture window; Close picture or Escape closes it. Each preview links to the original report. Original Land Research Center watermarks are retained. The pictures illustrate the reports and are not matched EO observations.
+The Al-Fakhit and Wadi Sa'ir POICA report cards retain their text, dates and links. Article photographs and picture previews have been removed from the story.
 
 The Basemap selector switches between Esri Light Gray Canvas and Esri World Imagery; 3D terrain, exploration and overview controls are retained. Analysis figure / Story map switches between an original result figure and the orientation map where available; Expand map gives figures more room. The original study boundaries remain, alongside context polygons, the documented SAR extent, native VIIRS and Populace layers, and crop overlays. No missing SAR candidate geometry is reconstructed from figures. The small AOI inset has been removed; legends and persistent regional AOI outlines are retained.
 
@@ -149,3 +149,13 @@ Native population colours follow the supplied script’s people-per-original-40-
 ## Default basemap
 
 The default is Esri Light Gray Canvas, with subdued grey features and reference labels. Satellite imagery remains selectable. These hosted raster canvas services are in mature support and are not date-matched evidence; the map is only for orientation. Attribution: Esri, HERE, Garmin, OpenStreetMap contributors and the GIS User Community.
+
+## Context expansion and narrative order (7 December 2026)
+
+Revisited all 23 Context slides and inspected their embedded graphics. Added the original VIIRS Gain Loss Map from Existing Products (not the Context folder), preserving its six-class legend and credits. The georeferenced sign overlay remains available via Story map. Added the historical OCHA map (printed July 2018, rather than the date of the separate linked 2019 report), ACLED's Hebron affected-location table (2026 is partial through 11 September), PCBS/MoA agricultural census totals, and the Context group's Zanuta, Halhul and vineyard aerial comparisons. Screenshot dates and Kerem Navot attribution follow the presentation; exact acquisition metadata and original publication URLs remain missing. Comparisons retain different framing and seasonal conditions and are not validation or evidence of causation. News article thumbnails have been removed while retaining linked reports.
+
+The narrative now follows: overview → reference context → regional optical change → locality expansion → WSF comparison → Khirbet al-Fakheit → Al Fawwar → Wadi Sa'ir → olives and vineyards → radar → night lights → population → sources together → next steps. Regional extent and definitions come first, then construction evidence, local examples, agricultural interpretation and complementary evidence.
+
+Hebron AOI and Built-up change Part 2 now share **Regional change**, with a methods comparison and continuous within-topic numbering. Both original apps switch by slide. The 418.91 ha baseline-to-2026 result and ~351 ha 2021–2025 persistence result remain distinct; neither is added to the other. Existing chapter anchors are preserved.
+
+Still needed for these additions: original dated imagery and georeferenced extents; primary incident links for Zanuta; original Kerem Navot publication and reuse details; an updated access-restriction dataset for the study years; complete VIIRS product/unit/compositing metadata. No extra causal claims or percentage losses are inferred from screenshots. Crop validation, native optical change exports, SAR candidate geometry and matched spatial/temporal denominators remain the main analytical gaps.
