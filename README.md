@@ -6,7 +6,7 @@ Live: https://tommihab.github.io/Hebron-StoryMap/
 
 ## Included now
 
-The story has 13 topics and 53 slides. Each topic has its own numbered slides and a header entry; arrow controls reveal further topics.
+The story has 13 topics and 54 slides. Each topic has its own numbered slides and a header entry; arrow controls reveal further topics.
 
 - Khirbet al-Fakheit: high-resolution building segmentation and change candidates, 2021-2023.
 - Al Fawwar: filtered v2 built-up change and class-specific visual checks.
@@ -24,7 +24,7 @@ The story has 13 topics and 53 slides. Each topic has its own numbered slides an
 
 The Al-Fakhit and Wadi Sa'ir POICA report cards retain their text, dates and links. Article photographs and picture previews have been removed from the story.
 
-The Basemap selector offers OpenStreetMap land-use map (default), Light Gray Canvas and World Imagery; 3D terrain, exploration and overview controls are retained. Analysis figure / Story map switches between an original result figure and the orientation map where available; Expand map gives figures more room. The original study boundaries remain, alongside context polygons, the documented SAR extent, native VIIRS and Populace layers, and crop overlays. No missing SAR candidate geometry is reconstructed from figures. The small AOI inset has been removed; legends and persistent regional AOI outlines are retained.
+The Basemap selector offers Esri Light Gray Canvas (default) and World Imagery; 3D terrain, exploration and overview controls are retained. Analysis figure / Story map switches between an original result figure and the orientation map where available; Expand map gives figures more room. The original study boundaries remain, alongside context polygons, the documented SAR extent, native VIIRS and Populace layers, and crop overlays. No missing SAR candidate geometry is reconstructed from figures. The small AOI inset has been removed; legends and persistent regional AOI outlines are retained.
 
 ## Missing data and sources
 
@@ -146,7 +146,7 @@ Native population colours follow the supplied script’s people-per-original-40-
 
 ## Default basemap
 
-The default uses OpenStreetMap standard raster tiles, with saturation reduced by 25% and a small contrast adjustment. Its mapped vegetation, agricultural and built-up areas add colour without the full intensity of the standard style. Light Gray Canvas and satellite imagery remain selectable in the same control. Basemaps provide orientation rather than date-matched analysis. Each service retains its on-map attribution. The original ArcGIS applications keep their own basemaps and controls.
+The default uses Esri Light Gray Canvas. Satellite imagery remains selectable. The analysis tiles and ArcGIS embeds use their own mapped colours.
 
 ## Context expansion and narrative order (7 December 2026)
 
@@ -177,3 +177,11 @@ Night lights opens with the 2020–2025 gain/loss map, followed by the January 2
 Reviewed https://arcg.is/DHm5C4 again; it resolves to https://storymaps.arcgis.com/stories/6ca38338e4ef4b94b66eec23d6ddc292. Added its MSF research question and the WSF hotspot areas after checking the workbook (Humsah 16.7 ha, Beit Ummar 15.0 ha, Qilqis 12.5 ha; 1.5 km catchments). Added olive/grape census areas, verified against PCBS/MoA book2671, page 240 (54,966 and 12,425 dunums; 73.6% and 16.6% of tree horticulture).
 
 Narrative now uses map/graph/analysis wording and first-person project language. Source credits remain. The older StoryMap's different WSF totals, earlier-run population correlation, category-based outpost growth claim and different vegetation-run totals were not merged into current results. The Ashley/Luyao credit variant remains among unresolved attribution details.
+
+## PDF feedback and map sources
+
+West_Bank_GeoHum_Analysis.pdf informed the opening credits, project question, image captions and the agricultural context. The opening uses the [2017 PCBS census](https://www.pcbs.gov.ps/Downloads/book2470.pdf#page=190) and the existing governorate boundary layer. The optical author credit follows the submitted PDF and joint StoryMap spelling, Luyao Zhang.
+
+The [vegetation web map](https://arcg.is/iayGL4) publishes all four classes as one cached map service. The StoryMap labels the classes from the submitted slide. Its 2020–2022 to 2025–2026 comparison is distinct from the 2026-only potential decline analysis. The [VIIRS web map](https://www.arcgis.com/apps/mapviewer/index.html?webmap=82f4976efe2e4fa7bb503a5578a799e9) supplies the interactive radiance tiles. Its original viewer provides the focus and OCHA overlays. The separate SAR–population web map required sign-in, so its population source, units and class boundaries could not be verified.
+
+The vineyard swipe uses the two Kerem Navot figures already supplied with the project. [The original publication](https://www.972mag.com/israel-wine-industry-west-bank-settlers/) credits Marta Vidal and Meriem Laribi.
