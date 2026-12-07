@@ -25,7 +25,7 @@ The story has 15 topics and 56 slides. Each topic has its own numbered slides an
 
 The Al-Fakhit and Wadi Sa'ir POICA report cards contain credited thumbnail photographs. Click View picture to open a small accessible picture window; Close picture or Escape closes it. Each preview links to the original report. Original Land Research Center watermarks are retained. The pictures illustrate the reports and are not matched EO observations.
 
-The Basemap selector switches between OpenStreetMap and Esri World Imagery; 3D terrain, exploration and overview controls are retained. Analysis figure / Story map switches between an original result figure and the orientation map where available; Expand map gives figures more room. The original study boundaries remain, alongside context polygons, the documented SAR extent, native VIIRS and Populace layers, and crop overlays. No missing SAR candidate geometry is reconstructed from figures. The small AOI inset has been removed; legends and persistent regional AOI outlines are retained.
+The Basemap selector switches between Esri Light Gray Canvas and Esri World Imagery; 3D terrain, exploration and overview controls are retained. Analysis figure / Story map switches between an original result figure and the orientation map where available; Expand map gives figures more room. The original study boundaries remain, alongside context polygons, the documented SAR extent, native VIIRS and Populace layers, and crop overlays. No missing SAR candidate geometry is reconstructed from figures. The small AOI inset has been removed; legends and persistent regional AOI outlines are retained.
 
 ## Missing data and sources
 
@@ -145,3 +145,7 @@ See [GROUP_PROJECT_REVIEW.md](GROUP_PROJECT_REVIEW.md) for the full source inven
 The strongest next step is a candidate-review workflow with aligned dated high-resolution imagery and independent labels. Then harmonise AOIs/dates, obtain machine-readable monthly series and missing candidate/optical outputs, and add common selectors and a small set of validated cross-source case studies. The headline gaps are validation, SAR spatial exports/helper code, optical change rasters, crop methods, structured event records and exact source/version/units metadata.
 
 Native population colours follow the supplied script’s people-per-original-40-m-cell interpretation, not the presentation’s loose density label; 2020 Q2 and 2025 Q3 use the same breaks. Reprojection is for display, not total calculation. The native VIIRS layer shows sign only; no magnitudes or trends are inferred without processing metadata. The archive’s OCHA map image is not used as event data.
+
+## Default basemap
+
+The default is Esri Light Gray Canvas, with subdued grey features and reference labels. Satellite imagery remains selectable. These hosted raster canvas services are in mature support and are not date-matched evidence; the map is only for orientation. Attribution: Esri, HERE, Garmin, OpenStreetMap contributors and the GIS User Community.
