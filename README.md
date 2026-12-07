@@ -205,3 +205,7 @@ Open [the story editor](https://tommihab.github.io/Hebron-StoryMap/editor.html).
 Drafts save automatically in this browser using IndexedDB. They do not change GitHub or the published story. Download a draft backup before changing devices or clearing browser data. **Download update** creates a ZIP of `index.html`, `editor-data.json`, newly uploaded images/geometry and instructions. Extract the ZIP and upload all included files to the repository root using GitHub’s Upload files page. Existing media files must stay in the repository. No GitHub token is stored or requested.
 
 After publishing an editor update, `editor-data.json` is the current editable content for the online editor. Future code maintenance should read it before rebuilding from the development source, to preserve edits made in the editor. Source files for the editor live in `editor/`; the build produces a self-contained `editor.html`. Run `npm run build`, `npm run check` and `npm run check:editor` to validate changes.
+
+## Shared editing (activation pending account setup)
+
+The editor now includes optional shared saving through a Cloudflare Worker and private D1 storage, with GitHub App sign-in and explicit publication. Source and setup instructions are in `cloud/SETUP.md`. Run `npm run check:shared` to test authorization, conflict handling, media storage and publication against simulated provider services. This does not verify live GitHub authentication. The existing GitHub Pages editor continues using local drafts until the Cloudflare deployment and GitHub App are configured.
