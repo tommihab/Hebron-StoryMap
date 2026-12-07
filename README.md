@@ -47,9 +47,8 @@ These are the concrete inputs needed for the next improvements. Existing summari
 | Medium | Remaining WSF exports and validation | Clipped first-detection GeoTIFF/GeoPackage, sample/review files and FAIR datapackage | Script, methods, tables and maps now support the WSF chapter; missing source exports and unfinished review prevent direct WSF overlays and accuracy claims |
 | Medium | Dated incident locations and verification records | Event ID, source URL, date, point/footprint with positional uncertainty, verification notes and matched imagery dates | Match contextual news reports to specific image candidates without inferring causation from proximity |
 | Medium | Structured OCHA displacement / incident records | Dated event data, release/version, geometry/uncertainty and deduplication rules | The ArcGIS package contains an RGB OCHA map image, not a structured event table; it cannot provide the requested reproducible overlay |
-| Medium | Primary agricultural statistics | Exact PCBS/MoA 2021 census tables and geographic scope | Verify exact agricultural totals before publication; qualitative context is included |
+| Medium | Matched agricultural reference data | Updated census statistics and geometry aligned to the project AOI | The PCBS/MoA 2021 Hebron table is now included; it cannot validate crop-raster losses across a different extent and period |
 | Medium | Dataset/photo and group credits | Confirm chart creator, exact population/SAR source credits, photo reuse metadata and Ashley/Luyao name variant | Complete contribution and source attribution without silently changing existing names |
-| Optional | Larger article photographs | Source-approved high-resolution versions with credit metadata | Larger picture previews; current small credited thumbnails are adequate for article cards |
 
 ## Sources and interpretation
 
@@ -75,7 +74,7 @@ POICA report sources (prepared by Land Research Center):
 - Al-Fakhit: https://poica.org/2022/01/the-occupation-demolishes-residential-and-agricultural-facilities-in-the-village-of-al-fakhit-in-masafer-yatta-south-of-hebron/
 - Wadi Sa'ir: https://poica.org/2022/08/the-occupation-uproots-olive-trees-to-expand-a-military-point/
 
-Reported event dates are 12 January 2022 and 29 August 2022. They are distinct from the page publication dates and URL months. The embedded article images are original 300x225 and 225x300 publisher thumbnails, with watermarks and credits retained. Tree-cover area is not a tree count; no reported facility or tree has been independently matched to an EO candidate here.
+Reported event dates are 12 January 2022 and 29 August 2022. They are distinct from the page publication dates and URL months. Article photographs are no longer displayed. Tree-cover area is not a tree count; no reported facility or tree has been independently matched to an EO candidate here.
 
 See [SOURCE_REVIEW.md](SOURCE_REVIEW.md) for the earlier detailed review, consistency issues, notebook checks and recommended source reconciliation. Since that review, the available night-lights, SAR and population summaries and the evidence-reading guide have been added; the missing spatial data and validation remain outstanding.
 
@@ -128,7 +127,7 @@ The four regional AOIs preserve supplied geometry with popup HTML and altitude r
 
 ## Validation and publishing
 
-Content schema, topic contiguity, coordinate ranges, image/source metadata, table shapes and bundled JavaScript syntax are checked locally. Live browser checks cover the topic navigation, picture dialogs, chart/figure viewer and view transitions. No new EO accuracy assessment is claimed.
+Content schema, topic contiguity, coordinate ranges, image/source metadata, table shapes and bundled JavaScript syntax are checked locally. Live browser checks cover the topic navigation, article cards without images, chart/figure viewer and view transitions. No new EO accuracy assessment is claimed.
 
 For GitHub Pages: Settings > Pages > Deploy from a branch > main > / (root).
 
