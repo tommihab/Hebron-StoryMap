@@ -189,3 +189,7 @@ The vineyard swipe uses the two Kerem Navot figures already supplied with the pr
 ## Khirbet interpretation and combined crop maps
 
 The Khirbet interpretation includes the supplied observation of shifted building detections and proposed IoU filtering; filtering has not been applied to the reported results. The 2020 and 2026 olive/vineyard classifications each display the same supplied 2020–2026 loss overlay. Vineyard loss is styled red to distinguish it from the purple vineyard classification; class values and mapped locations are unchanged. The separate loss slide has been merged into these two views.
+
+## Performance and deployment
+
+The build now publishes unchanged figures and GeoJSON as separate files with content hashes. Deploy every file in `publish/` together; `index.html` alone is no longer sufficient. Figures retain their original bytes and resolution. The opening HTML decreased from 21,765,833 to approximately 103,149 bytes (99.5%); actual load times depend on the connection and external map services. All 53 slides remain. Analysis layers initialize on first use; inactive image overlays release their map textures. Persistent AOIs stay visible, and loss overlays remain above crop classifications.
