@@ -95,3 +95,11 @@ The narrative now follows: overview → reference context → regional optical c
 Hebron AOI and Built-up change Part 2 now share **Regional change**, with a methods comparison and continuous within-topic numbering. Both original apps switch by slide. The 418.91 ha baseline-to-2026 result and ~351 ha 2021–2025 persistence result remain distinct; neither is added to the other. Existing chapter anchors are preserved.
 
 Still needed for these additions: original dated imagery and georeferenced extents; primary incident links for Zanuta; original Kerem Navot publication and reuse details; an updated access-restriction dataset for the study years; complete VIIRS product/unit/compositing metadata. No extra causal claims or percentage losses are inferred from screenshots. Crop validation, native optical change exports, SAR candidate geometry and matched spatial/temporal denominators remain the main analytical gaps.
+
+## Editorial revision and Halhul POI
+
+Reviewed every chapter against the supplied project materials. Reduced narrative paragraphs from 5747 to 1977 words (excluding tables, captions and credits). Removed ten repetitive interpretation/advice slides, all grey note boxes and the generic Analysis and source documentation links. Retained documented methods, results, original legends, report links and source-reported validation status. Data gaps and reviewer recommendations stay in this README and the source review, outside the narrative. All 15 contributors are credited in Overview and Contributors.
+
+Current order: Overview → Reference context → Settlement products → Regional change → Locality expansion → Khirbet al-Fakheit → Al Fawwar → Wadi Sa’ir → Olives and vineyards → Radar → Night lights → Population → Contributors. WSF provides the existing-product reference before the regional optical analyses.
+
+Halhul's clickable H marker opens its crop-topic slide. Position comes from a point inside the delivered Halhul locality polygon (Context/Vector/hackathlon.gdb, Palestinian_localities_Hebron, NAME=Halhul, OBJECTID_1=755), transformed to EPSG:4326. It locates the town; it is not an inferred footprint or centre of the screenshots. Source coordinates and derivation are retained in the editable project's data/halhul_poi.json.
