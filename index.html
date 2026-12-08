@@ -81,15 +81,25 @@ let map, chapters, topics, activeId, activeTopic, layerDefinitions = [];
 let mapReady = false, exploring = false, terrainEnabled = true;
 let scrollFrame = 0, arcgisLoaded = false;
 let figureMode = true;
+const visualFades = new WeakMap();
+function fadeVisual(element) {
+  visualFades.get(element)?.cancel();
+  if(reducedMotion.matches || !element.animate) return;
+  const animation=element.animate([{opacity:0.45},{opacity:1}],{duration:280,easing:'ease-out'});
+  visualFades.set(element,animation);
+}
 function showAnalysisFigure(chapter) {
   const available=!!chapter.mapFigure;
   const visible=available && figureMode && !$('map-panel').classList.contains('arcgis-active');
   $('analysis-mode').hidden=!available;
   $('analysis-mode').setAttribute('aria-pressed',String(visible));
+  const wasVisible=!$('figure-view').hidden;
   $('figure-view').hidden=!visible;
   $('map-panel').classList.toggle('figure-active',visible);
   if(visible) {
-    if($('analysis-figure').getAttribute('src')!==chapter.mapFigure) $('analysis-figure').src=chapter.mapFigure;
+    const changed=$('analysis-figure').getAttribute('src')!==chapter.mapFigure;
+    if(changed) $('analysis-figure').src=chapter.mapFigure;
+    if(!changed && !wasVisible) fadeVisual($('figure-view'));
     $('analysis-figure').alt=chapter.mapFigureAlt;
     $('figure-caption').textContent=chapter.mapFigureCaption;
     $('figure-source').href=chapter.mapFigureSource;
@@ -122,6 +132,7 @@ function topicSlides(topic) { return chapters.filter(c=>c.topic===topic); }
 function chapterApp(chapter) { return chapter?.nativeMap ? null : chapter?.appUrl || embeddedApps[chapter?.topic]; }
 function showArcgis(visible,topic=activeTopic) {
   const url=chapterApp(chapters.find(c=>c.id===activeId));
+  const wasVisible=!$('arcgis-view').hidden;
   $('map-panel').classList.toggle('arcgis-active',visible);
   $('arcgis-view').hidden=!visible;
   $('story-mode').setAttribute('aria-pressed',String(!visible));
@@ -138,6 +149,8 @@ function showArcgis(visible,topic=activeTopic) {
     ? 'Original ArcGIS application. Use its swipe handle and layer controls, or expand the map.'
     : 'Basemap and terrain are orientation context. Historical evidence appears in dated analysis outputs.';
   if(!visible && mapReady) map.resize();
+  if(visible && !wasVisible && arcgisLoaded===url) fadeVisual($('arcgis-view'));
+  if(!visible && wasVisible) fadeVisual($('map'));
 }
 function renderSlideNavigation(chapter) {
   const slides=topicSlides(chapter.topic);
@@ -208,6 +221,7 @@ function activate(id,scroll=false) {
   const embedded=!!chapterApp(chapter) && embeddedModes[chapter.topic];
   showArcgis(embedded,chapter.topic);
   showAnalysisFigure(chapter);
+  if(changed && !embedded && (!chapter.mapFigure || !figureMode)) fadeVisual($('map'));
   $('app-legend').replaceChildren();
   $('app-legend').hidden=!(embedded && chapter.appLegend?.length);
   if(embedded && chapter.appLegend?.length) {
@@ -428,7 +442,8 @@ async function start() {
     if(!expanded) activate(activeId,true);
   });
   document.addEventListener('keydown',event=>{if(event.key==='Escape' && $('map-panel').classList.contains('expanded'))$('expand-map').click();});
-  $('arcgis-frame').addEventListener('load',()=>{$('arcgis-loading').hidden=true;});
+  $('arcgis-frame').addEventListener('load',()=>{$('arcgis-loading').hidden=true;if(!$('arcgis-view').hidden)fadeVisual($('arcgis-view'));});
+  $('analysis-figure').addEventListener('load',()=>{if(!$('figure-view').hidden)fadeVisual($('figure-view'));});
   if(!window.maplibregl) throw new Error('Map library unavailable. The story text remains readable.');
   const initial=chapters.find(c=>c.id===activeId);
   map=new maplibregl.Map({container:'map',center:initial.center,zoom:initial.zoom,pitch:initial.pitch,bearing:initial.bearing,maxZoom:19,
