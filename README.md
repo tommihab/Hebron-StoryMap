@@ -47,7 +47,7 @@ These are the concrete inputs needed for the next improvements. Existing summari
 | Medium | Dated incident locations and verification records | Event ID, source URL, date, point/footprint with positional uncertainty, verification notes and matched imagery dates | Match contextual news reports to specific image candidates without inferring causation from proximity |
 | Medium | Structured OCHA displacement / incident records | Dated event data, release/version, geometry/uncertainty and deduplication rules | The ArcGIS package contains an RGB OCHA map image, not a structured event table; it cannot provide the requested reproducible overlay |
 | Medium | Matched agricultural reference data | Updated census statistics and geometry aligned to the project AOI | The PCBS/MoA 2021 Hebron table is now included; it cannot validate crop-raster losses across a different extent and period |
-| Medium | Dataset/photo and group credits | Confirm chart creator, exact population/SAR source credits, photo reuse metadata and Ashley/Luyao name variant | Complete contribution and source attribution without silently changing existing names |
+| Medium | Dataset/photo and group credits | Confirm chart creator, exact population/SAR source credits, photo reuse metadata | Complete contribution and source attribution without silently changing existing names |
 
 ## Sources and interpretation
 
@@ -176,7 +176,7 @@ Night lights opens with the 2020–2025 gain/loss map, followed by the January 2
 
 Reviewed https://arcg.is/DHm5C4 again; it resolves to https://storymaps.arcgis.com/stories/6ca38338e4ef4b94b66eec23d6ddc292. Added its MSF research question and the WSF hotspot areas after checking the workbook (Humsah 16.7 ha, Beit Ummar 15.0 ha, Qilqis 12.5 ha; 1.5 km catchments). Added olive/grape census areas, verified against PCBS/MoA book2671, page 240 (54,966 and 12,425 dunums; 73.6% and 16.6% of tree horticulture).
 
-Narrative now uses map/graph/analysis wording and first-person project language. Source credits remain. The older StoryMap's different WSF totals, earlier-run population correlation, category-based outpost growth claim and different vegetation-run totals were not merged into current results. The Ashley/Luyao credit variant remains among unresolved attribution details.
+Narrative now uses map/graph/analysis wording and first-person project language. Source credits remain. The older StoryMap's different WSF totals, earlier-run population correlation, category-based outpost growth claim and different vegetation-run totals were not merged into current results. The contributor credit uses Luyao Zhang, as confirmed by Tommi.
 
 ## PDF feedback and map sources
 
