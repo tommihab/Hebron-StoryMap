@@ -285,11 +285,19 @@ function activate(id,scroll=false) {
     if(!exploring && (changed || scroll)) map.flyTo({center:chapter.center,zoom:chapter.zoom,pitch:chapter.pitch,bearing:chapter.bearing,duration:reducedMotion.matches?0:1600});
   }
   $('map-legend').replaceChildren();
-  layerDefinitions.filter(l=>(chapter.layers || []).includes(l.id) || (chapter.mapSwipe?.rightLayers || []).includes(l.id) || l.persistent).forEach(layer=>{
+  const cropSwipeLegend=chapter.topic==='crops' && !!chapter.mapSwipe;
+  const legendEntriesSeen=new Set();
+  $('map-legend').setAttribute('aria-label',cropSwipeLegend?'Agricultural land cover legend':'Visible study boundaries');
+  layerDefinitions.filter(l=>(chapter.layers || []).includes(l.id) || (chapter.mapSwipe?.rightLayers || []).includes(l.id) || (!cropSwipeLegend && l.persistent)).forEach(layer=>{
+    if(!cropSwipeLegend) {
     const row=text('div',layer.label || layer.id,'legend-row');
     const swatch=document.createElement('span');swatch.className='legend-swatch';swatch.style.borderColor=layer.color;
     row.prepend(swatch);$('map-legend').append(row);
+    }
     for(const entry of layer.legend || []) {
+      const key=entry.label+'|'+entry.color;
+      if(cropSwipeLegend && legendEntriesSeen.has(key)) continue;
+      legendEntriesSeen.add(key);
       const item=text('div',entry.label,'legend-row'),chip=document.createElement('span');chip.className='legend-swatch';chip.style.background=entry.color;chip.style.borderColor=entry.color;item.prepend(chip);$('map-legend').append(item);
     }
   });
