@@ -2,7 +2,7 @@
 
 An interactive story map combining our group’s Earth observation analyses and reference context for Hebron.
 
-[View the story map](https://tommihab.github.io/Hebron-StoryMap/) · [Open the shared editor](https://hebron-shared-editor.haberstocktommi.workers.dev/)
+[View the story map](https://tommihab.github.io/Hebron-StoryMap/) | [Open the shared editor](https://hebron-shared-editor.haberstocktommi.workers.dev/)
 
 ## Code
 
@@ -25,4 +25,4 @@ Use the shared editor to change text, slides and images without editing code. Si
 - **Optical EO:** Luyao Zhang, Rocío López, Axcel Ishimwe, Tommi Haberstock.
 - **SAR:** Alade Ajibola, Samuel Appiah Kubi, Victor Chigozie Moses.
 
-GeoHumanitarian Action · University of Salzburg.
+GeoHumanitarian Action | University of Salzburg.
