@@ -50,7 +50,7 @@
 <div class="map-panel" id="map-panel" aria-label="Interactive map of the Hebron area">
 <div id="map"></div>
 <div class="map-tools">
-<label class="basemap-label">Basemap <select id="basemap" aria-label="Basemap"><option value="street">Light gray map</option><option value="topographic">Topographic map</option><option value="satellite">Satellite imagery</option></select></label>
+<label class="basemap-label">Basemap <select id="basemap" aria-label="Basemap"><option value="street">Light gray map</option><option value="topographic">Topographic map</option><option value="satellite" selected>Satellite imagery</option></select></label>
 <button id="terrain" aria-pressed="true">3D terrain</button><button id="explore" aria-pressed="false">Explore map</button><button id="reset">Overview</button>
 </div>
 <div class="view-tools" aria-label="Map views"><button id="story-mode" aria-pressed="true">Story map</button><button id="arcgis-mode" aria-pressed="false">ArcGIS swipe</button><button id="analysis-mode" aria-pressed="false" hidden>Analysis figure</button><button id="expand-map" aria-expanded="false">Expand map</button></div>
@@ -509,7 +509,7 @@ async function start() {
       grayLabels:{type:'raster',tiles:['https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:16},
       imagery:{type:'raster',tiles:['https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Imagery: <a href="https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer">Esri, Vantor, Earthstar Geographics, GIS User Community</a>'},
       terrain:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:15,attribution:'Terrain: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen / source credits</a>'}
-    },layers:[{id:'basemap',type:'raster',source:'basemap'},{id:'topographic',type:'raster',source:'topographic',layout:{visibility:'none'}},{id:'gray-labels',type:'raster',source:'grayLabels'},{id:'satellite',type:'raster',source:'imagery',layout:{visibility:'none'}}]}
+    },layers:[{id:'basemap',type:'raster',source:'basemap',layout:{visibility:'none'}},{id:'topographic',type:'raster',source:'topographic',layout:{visibility:'none'}},{id:'gray-labels',type:'raster',source:'grayLabels',layout:{visibility:'none'}},{id:'satellite',type:'raster',source:'imagery',layout:{visibility:'visible'}}]}
   });
   map.on('move',syncSwipeCamera);
   map.on('resize',()=>comparisonMap?.resize());
