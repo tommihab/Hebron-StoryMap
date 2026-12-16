@@ -247,7 +247,9 @@
       ],
       "marker": true,
       "markerLabel": "Z",
-      "markerName": "Zanuta"
+      "markerName": "Zanuta",
+      "imageSwipe": true,
+      "swipeCaption": "2023 on the left | 2024 on the right. Google Earth screenshots supplied in the Context presentation."
     },
     {
       "topic": "wsf",
