@@ -33,6 +33,10 @@
 .image-swipe{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:1154/858;isolation:isolate}
 .image-swipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;border-radius:0}
 .image-swipe img:nth-child(2){clip-path:inset(0 0 0 var(--swipe))}
+/* Zanuta: crop to the overlapping view after a roughly 18 px vertical registration. */
+#context-zanuta .image-swipe{aspect-ratio:762/794!important}
+#context-zanuta .image-swipe img{height:102.267%;top:0}
+#context-zanuta .image-swipe img:first-child{top:-2.267%}
 .image-swipe::after{content:'';position:absolute;top:0;bottom:0;left:var(--swipe);width:2px;background:white;pointer-events:none}
 .image-swipe input{position:absolute;left:0;top:50%;width:100%;height:44px;margin:0;transform:translateY(-50%);z-index:1;appearance:none;-webkit-appearance:none;background:transparent;cursor:ew-resize;touch-action:pan-y}.image-swipe input::-webkit-slider-runnable-track{height:2px;background:transparent;border:0}.image-swipe input::-moz-range-track,.image-swipe input::-moz-range-progress{height:2px;background:transparent;border:0}.image-swipe input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:24px;height:36px;margin-top:-17px;border:2px solid white;border-radius:12px;background:#1d302d;box-shadow:0 1px 5px #0007}.image-swipe input::-moz-range-thumb{width:20px;height:32px;border:2px solid white;border-radius:12px;background:#1d302d;box-shadow:0 1px 5px #0007}.image-swipe input:focus-visible{outline:2px solid white;outline-offset:3px}
 
@@ -51,7 +55,7 @@
 <div id="map"></div>
 <div class="map-tools">
 <label class="basemap-label">Basemap <select id="basemap" aria-label="Basemap"><option value="street">Light gray map</option><option value="topographic">Topographic map</option><option value="satellite" selected>Satellite imagery</option></select></label>
-<button id="terrain" aria-pressed="true">3D terrain</button><button id="explore" aria-pressed="false">Explore map</button><button id="reset">Overview</button>
+<button id="terrain" aria-pressed="false">3D terrain</button><button id="explore" aria-pressed="false">Explore map</button><button id="reset">Overview</button>
 </div>
 <div class="view-tools" aria-label="Map views"><button id="story-mode" aria-pressed="true">Story map</button><button id="arcgis-mode" aria-pressed="false">ArcGIS swipe</button><button id="analysis-mode" aria-pressed="false" hidden>Analysis figure</button><button id="expand-map" aria-expanded="false">Expand map</button></div>
 <div id="figure-view" hidden><img id="analysis-figure" alt=""><div class="figure-details"><p id="figure-caption"></p><a id="figure-source" target="_blank" rel="noopener">Open source presentation</a></div></div>
@@ -81,7 +85,7 @@ Object.assign(topicTitles,{nightlights:'Night lights',sar:'Radar',population:'Po
 Object.assign(topicTitles,{localities:'Locality expansion',crops:'Olives and vineyards'});
 Object.assign(topicTitles,{context:'Reference context',wsf:'Settlement products'});
 let map, chapters, topics, activeId, activeTopic, layerDefinitions = [];
-let mapReady = false, exploring = false, terrainEnabled = true;
+let mapReady = false, exploring = false, terrainEnabled = false;
 let scrollFrame = 0, arcgisLoaded = false;
 let figureMode = true;
 function showAnalysisFigure(chapter) {
@@ -282,7 +286,7 @@ function activate(id,scroll=false) {
   if(mapReady) {
     syncMapLayers(chapter);
     syncNativeSwipe(chapter);
-    if(!exploring && (changed || scroll)) map.flyTo({center:chapter.center,zoom:chapter.zoom,pitch:chapter.pitch,bearing:chapter.bearing,duration:reducedMotion.matches?0:1600});
+    if(!exploring && (changed || scroll)) map.flyTo({center:chapter.center,zoom:chapter.zoom,pitch:terrainEnabled?chapter.pitch:0,bearing:chapter.bearing,duration:reducedMotion.matches?0:1600});
   }
   $('map-legend').replaceChildren();
   const cropSwipeLegend=chapter.topic==='crops' && !!chapter.mapSwipe;
@@ -470,6 +474,7 @@ async function start() {
     if(!mapReady)return;terrainEnabled=!terrainEnabled;
     map.setTerrain(terrainEnabled?{source:'terrain',exaggeration:1}:null);
     $('terrain').setAttribute('aria-pressed',String(terrainEnabled));
+    if(!exploring)map.easeTo({pitch:terrainEnabled?(chapters.find(c=>c.id===activeId)?.pitch||0):0,duration:reducedMotion.matches?0:500});
   });
   $('basemap').addEventListener('change',()=>{
     if(!mapReady)return;
@@ -502,7 +507,7 @@ async function start() {
   $('arcgis-frame').addEventListener('load',()=>{$('arcgis-loading').hidden=true;});
   if(!window.maplibregl) throw new Error('Map library unavailable. The story text remains readable.');
   const initial=chapters.find(c=>c.id===activeId);
-  map=new maplibregl.Map({container:'map',center:initial.center,zoom:initial.zoom,pitch:initial.pitch,bearing:initial.bearing,maxZoom:19,
+  map=new maplibregl.Map({container:'map',center:initial.center,zoom:initial.zoom,pitch:terrainEnabled?initial.pitch:0,bearing:initial.bearing,maxZoom:19,
     style:{version:8,sources:{
       topographic:{type:'raster',tiles:['https://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'World Topographic Map: Esri, HERE, Garmin, Intermap, increment P, GEBCO, USGS, FAO, NPS, NRCAN, GeoBase, IGN, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), OpenStreetMap contributors, GIS User Community'},
       basemap:{type:'raster',tiles:['https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:16,attribution:'Light Gray Canvas: Esri, HERE, Garmin, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, GIS User Community'},
@@ -518,7 +523,7 @@ async function start() {
   map.scrollZoom.disable();map.addControl(new maplibregl.NavigationControl(),'top-right');map.addControl(new maplibregl.ScaleControl(),'bottom-right');
   map.on('error',()=>status('A map resource could not load. The story and ArcGIS comparison are still available.'));
   map.on('load',async()=>{
-    mapReady=true;map.setTerrain({source:'terrain',exaggeration:1});status('');
+    mapReady=true;if(terrainEnabled)map.setTerrain({source:'terrain',exaggeration:1});status('');
     map.setLayoutProperty('basemap','visibility',$('basemap').value==='street'?'visible':'none');
     map.setLayoutProperty('satellite','visibility',$('basemap').value==='satellite'?'visible':'none');
     map.setLayoutProperty('topographic','visibility',$('basemap').value==='topographic'?'visible':'none');
